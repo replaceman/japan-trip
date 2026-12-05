@@ -406,8 +406,8 @@ const a=st.added.find(x=>x.id===id);if(a){a[f]=v;sv('added',st.added)}else{st.ov
 $('#phf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),s=320,k=Math.max(s/img.width,s/img.height);cv.width=cv.height=s;cv.getContext('2d').drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);sv('ph_'+id,cv.toDataURL('image/jpeg',.8));URL.revokeObjectURL(img.src);renderDex(id)};img.src=URL.createObjectURL(fl)};
 $('#rmb').onclick=()=>{st.vis[id]=false;sv('vis',st.vis);location.hash='#items'};
 }
-let sx=0;$('#dex').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('#dex').addEventListener('touchend',e=>{if(e.target.closest('input,details,.rail'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70){const a=$('#dex .nav.'+(dx<0?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
+let sx=null,sy=0;$('#dex').addEventListener('touchstart',e=>{sx=e.target.closest('.screen')&&!e.target.closest('.nav')?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+$('#dex').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const a=$('#dex .nav.'+(dx<0?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
 addEventListener('keydown',e=>{if($('#dex').hidden||e.target.closest('input'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('#dex .nav.'+(e.key==='ArrowRight'?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
 
 $('#q').addEventListener('input',e=>{st.q=e.target.value;renderList()});
