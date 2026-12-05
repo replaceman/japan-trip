@@ -72,7 +72,12 @@ button,input,select{font:inherit;font-size:16px}
 </main>
 
 <style>
-.fx{margin:18px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx{margin:14px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.fx summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-size:14px;color:var(--mute)}
+.fx summary::-webkit-details-marker{display:none}
+.fx summary b{color:var(--ink);font-size:16px}
+.fx summary::after{content:'▾';margin-left:auto;transition:transform .2s}.fx[open] summary::after{transform:rotate(180deg)}
+.fxg{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 0 14px}
 .fx label{font-size:12px;color:var(--mute);display:block}
 .fx input{width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700}
 .fx input:focus{outline:none;border-color:var(--red)}
@@ -111,11 +116,11 @@ button,input,select{font:inherit;font-size:16px}
 .ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px;flex:none}
 </style>
 <main id="items" class="wrap" hidden>
-<section class="fx">
+<details class="fx" id="fxbox"><summary><span>환율</span><b id="fxsum" class="num"></b></summary><div class="fxg">
 <div><label for="rate">환율 (원 / 100엔)</label><input id="rate" inputmode="decimal"></div>
 <div><label for="usd">환율 (원 / 1달러)</label><input id="usd" inputmode="decimal"></div>
 <p class="note"><span id="fxs">실시간 환율 불러오는 중…</span> <button type="button" id="fxb" class="fxb">실시간 환율로</button><br>숫자를 직접 바꾸면 그 값으로 고정돼요.</p>
-</section>
+</div></details>
 <section class="sum" id="sum"></section>
 <div class="find"><input id="q" type="search" placeholder="물품 검색 (이름·매장)" aria-label="물품 검색"><button type="button" id="addb">+ 추가</button></div>
 <div class="chips" id="chips"></div>
@@ -302,7 +307,8 @@ if(c.pct>.05)return['ok',`한국보다 ${won(c.save)} 저렴 (${Math.round(c.pct
 if(c.pct>-.02)return['na',`한국과 거의 같아요 (${c.save>=0?'+':''}${won(c.save)})`,be];
 return['bad',`한국이 ${won(-c.save)} 더 싸요`,be]}
 
-function renderSum(){
+function fxSum(){$('#fxsum').textContent=`100엔 ${(+st.rate).toLocaleString('ko-KR')}원 · $1 ${Math.round(st.usd).toLocaleString('ko-KR')}원 · ${ld('manual',false)?'직접 입력':'실시간'}`}
+function renderSum(){fxSum();
 let tY=0,tJ=0,tS=0,tU=0,nB=0;const L=order().filter(i=>!i.ban);
 L.forEach(it=>{if(st.got[it.id])nB++;const c=calc(it);if(!(it.yen>0))return;tY+=+it.yen;tJ+=c.jp;tU+=c.net*st.rate/100;if(c.save!==undefined)tS+=c.save});
 const over=tU/st.usd-800;
