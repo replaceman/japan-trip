@@ -195,6 +195,40 @@ body.dm .top{display:none}#dex.wrap{padding:0;max-width:560px}
 <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 7.5l4 9"/></symbol>
 </svg>
 
+<style>
+/* 깔끔한 테마: 흰 바탕, 빨강은 포인트로만 */
+.top{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding-top:14px}
+.top h1{font-size:clamp(22px,5.5vw,30px)}.top p{color:var(--mute);opacity:1;margin-bottom:10px}
+.tabs a{background:none;color:var(--mute);border-radius:0;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{background:none;color:var(--ink);border-bottom-color:var(--red)}
+.pic{position:relative;background:#fff;border:1px solid var(--line)}
+.pic img{position:absolute;inset:0;object-fit:contain;background:#fff;padding:6%}
+.pic svg{stroke:var(--mute)}
+.card span{color:var(--ink)}
+.dex{background:var(--bg);color:var(--ink);box-shadow:none;border-radius:0}
+.dtop a{color:var(--ink)}.dtop .ea{color:var(--mute);font-weight:500}
+.dwhere{color:var(--mute);opacity:1}
+.screen{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.screen .pic{border:0}
+.screen .pic svg{stroke:var(--mute)}
+.nav{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.no2{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.rail button{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:12px}
+.rail button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats div{background:var(--card);border:1px solid var(--line)}
+.stats span,.stats small{color:var(--mute)}.stats strong{color:var(--ink)}
+.save{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.save.ok{background:light-dark(#e9f7ef,#123222);border-color:transparent}.save.bad{background:var(--red2);border-color:transparent}
+.save.ok strong{color:var(--ok)}.save.bad strong{color:var(--bad)}.save.na strong{color:var(--mute)}
+.bigchk{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bigchk:has(input:checked){background:light-dark(#e9f7ef,#123222);border-color:var(--ok);color:var(--ok)}
+.tolist{background:var(--ink);color:var(--bg)}
+.edit{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.edit input{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.edit .rm{border-color:var(--bad);color:var(--bad)}.up{border-color:var(--line)}
+.dmain{grid-template-rows:minmax(0,1fr)}.rail{min-height:0}.rail button{min-height:34px;flex:1 1 0}
+.fx summary span{flex:none}.fx summary b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -257,28 +291,28 @@ const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (
 const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',d3k:'교토',d3a:'공항',add:'추가'};
 const BASE=[
 {id:'glitch',g:'d1g',cat:'cup',name:'글리치 커피 원두',where:'히고바시 · 16:15',yen:1800,jpOnly:1,src:'2022년 기사 기준 100g 1,800엔부터'},
-{id:'dp15',g:'d1m',cat:'pack',name:'몽벨 포케터블 데이팩 15',where:'품번 1133472',yen:5300,krw:79000,refund:1,src:'일본 발매가 5,300엔 · 한국가는 크림 거래가'},
-{id:'lp10',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 10',where:'품번 1133469',yen:5800,krw:65000,refund:1,src:'일본 발매가 5,800엔 · 한국가는 크림 거래가'},
-{id:'alg',g:'d1d',cat:'pill',name:'알레그라 FX 28정',where:'비염약 · 펙소페나딘 단일 성분',yen:1383,low:1006,refund:1,src:'일본 온라인몰 1,383엔 · 최저가는 통판 최저가 약 1,006엔(가격 비교 사이트)'},
-{id:'kak',g:'d1d',cat:'pill',name:'갈근탕 (葛根湯)',where:'초기 감기 · 비염이면 葛根湯加川芎辛夷',refund:1,src:'츠무라·크라시에 제품'},
-{id:'contac',g:'d1d',cat:'pill',name:'신콘택 감기 종합 DX 지속성',where:'1인 1개 · 成分에 コデイン 없는지 확인',yen:1980,jpOnly:1,refund:1,src:'매장 사진 가격 1,980엔(세포함)'},
-{id:'lox',g:'d1d',cat:'pill',name:'록소닌S 하드겔 41g',where:'관절·근육 통증 바르는 스틱',yen:1848,refund:1,src:'일본 드럭스토어 온라인 1,848엔(세포함)'},
-{id:'chl',g:'d1d',cat:'pill',name:'클로마인-N 연고',where:'항생제·항진균제 연고',refund:1},
-{id:'vro',g:'d1d',cat:'pill',name:'V로토 드라이가드 프리미엄',where:'안구건조 안약',refund:1,src:'참고: V로토 프리미엄 1,650엔'},
-{id:'hep',g:'d1d',cat:'pill',name:'헤파리제 플러스 II',where:'간 피로 · 180정 기준',yen:4356,refund:1,src:'일본 온라인몰 180정 4,356엔'},
-{id:'bio',g:'d1d',cat:'pill',name:'비오스리 H 유산균',where:'',refund:1},
-{id:'muh',g:'d1d',cat:'pill',name:'무히 S 연고',where:'가려움 · 스테로이드 없음',refund:1},
-{id:'ace',g:'d1d',cat:'cup',name:'아세스 치약',where:'잇몸 치약',refund:1},
-{id:'jab',g:'d1d',cat:'cup',name:'UHA 미각당 자바라 목캔디',where:'비염 사탕',refund:1},
+{id:'dp15',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 데이팩 15',where:'품번 1133472',yen:5300,krw:79000,refund:1,src:'일본 발매가 5,300엔 · 한국가는 크림 거래가'},
+{id:'lp10',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 10',where:'품번 1133469',yen:5800,krw:65000,refund:1,src:'일본 발매가 5,800엔 · 한국가는 크림 거래가'},
+{id:'alg',img:'https://tshop.r10s.jp/ads01/cabinet/p01-3/4987188166048.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'알레그라 FX 28정',where:'비염약 · 펙소페나딘 단일 성분',yen:1383,low:1006,refund:1,src:'일본 온라인몰 1,383엔 · 최저가는 통판 최저가 약 1,006엔(가격 비교 사이트)'},
+{id:'kak',img:'https://tshop.r10s.jp/jetdrug/cabinet/p02-02/4987138394019-01.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'갈근탕 (葛根湯)',where:'초기 감기 · 비염이면 葛根湯加川芎辛夷',refund:1,src:'츠무라·크라시에 제품'},
+{id:'contac',img:'https://tshop.r10s.jp/drugpure/cabinet/kihon71/4987977000522.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'신콘택 감기 종합 DX 지속성',where:'1인 1개 · 成分에 コデイン 없는지 확인',yen:1980,jpOnly:1,refund:1,src:'매장 사진 가격 1,980엔(세포함)'},
+{id:'lox',img:'https://tshop.r10s.jp/jetdrug/cabinet/p05-04/4987107632081-03.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'록소닌S 하드겔 41g',where:'관절·근육 통증 바르는 스틱',yen:1848,refund:1,src:'일본 드럭스토어 온라인 1,848엔(세포함)'},
+{id:'chl',img:'https://tshop.r10s.jp/jetdrug/cabinet/p05/4987107623799-01.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'클로마인-N 연고',where:'항생제·항진균제 연고',refund:1},
+{id:'vro',img:'https://tshop.r10s.jp/jetdrug/cabinet/p05-04/4987241194193-01.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'V로토 드라이가드 프리미엄',where:'안구건조 안약',refund:1,src:'참고: V로토 프리미엄 1,650엔'},
+{id:'hep',img:'https://tshop.r10s.jp/jetdrug/cabinet/p05/4987103049111-03.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'헤파리제 플러스 II',where:'간 피로 · 180정 기준',yen:4356,refund:1,src:'일본 온라인몰 180정 4,356엔'},
+{id:'bio',img:'https://tshop.r10s.jp/jetdrug/cabinet/p05-04/4987910710587-01.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'비오스리 H 유산균',where:'',refund:1},
+{id:'muh',img:'https://tshop.r10s.jp/kenkomisaki/cabinet/iyakuhin/4987426110000.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'무히 S 연고',where:'가려움 · 스테로이드 없음',refund:1},
+{id:'ace',img:'https://tshop.r10s.jp/jetdrug/cabinet/p05/4987316003597-02.jpg?fitin=275:275',g:'d1d',cat:'cup',name:'아세스 치약',where:'잇몸 치약',refund:1},
+{id:'jab',img:'https://tshop.r10s.jp/genkini-nare/cabinet/samune/11612012/jaba1.jpg?fitin=275:275',g:'d1d',cat:'cup',name:'UHA 미각당 자바라 목캔디',where:'비염 사탕',refund:1},
 {id:'lip',g:'d1d',cat:'cup',name:'반바스 립크림',where:'',refund:1},
-{id:'tsu',g:'d1d',cat:'cup',name:'츠루리 포어 클렌징젤',where:'블랙헤드 제거',refund:1},
-{id:'yus',g:'d1d',cat:'cup',name:'유스킨 핸드크림',where:'보이면 하나',refund:1},
+{id:'tsu',img:'https://tshop.r10s.jp/kiseki-shop/cabinet/shohin/bcl/1w/4515061089599-2.jpg?fitin=275:275',g:'d1d',cat:'cup',name:'츠루리 포어 클렌징젤',where:'블랙헤드 제거',refund:1},
+{id:'yus',img:'https://tshop.r10s.jp/rakuten24/cabinet/311/4987353190311.jpg?fitin=275:275',g:'d1d',cat:'cup',name:'유스킨 핸드크림',where:'보이면 하나',refund:1},
 {id:'muji',g:'d1x',cat:'bag',name:'무인양품 소형 수납 캐리박스',where:'약통 용도',yen:1690,src:'직접 확인한 가격 1,690엔'},
-{id:'sbx',g:'d3k',cat:'cup',name:'스타벅스 2WAY 스테인리스 컵 355ml',where:'니넨자카 야사카차야점 · 12:00 전',yen:3000,src:'2026 봄 시즌 2WAY 355ml 3,000엔 기준 · 디자인마다 달라요'},
+{id:'sbx',img:'https://tshop.r10s.jp/w-import/cabinet/starbucks-01/starbucks-482.jpg?fitin=275:275',g:'d3k',cat:'cup',name:'스타벅스 2WAY 스테인리스 컵 355ml',where:'니넨자카 야사카차야점 · 12:00 전',yen:3000,src:'2026 봄 시즌 2WAY 355ml 3,000엔 기준 · 디자인마다 달라요'},
 {id:'snk',g:'d3k',cat:'cup',name:'선생님 두 분 간식',where:'교토 과자 · 못 사면 공항 KIX DUTY FREE',src:'2인분'},
 {id:'alma',g:'d3a',cat:'bag',name:'루이비통 알마 BB 모노그램',where:'토스 엔화 결제',yen:272000,krw:2880000,extra:570000,src:'일본 정가 299,200엔(세포함)에서 소비세를 뺀 추정 면세가 · 한국가 공식 홈페이지 · 세금은 관세청 예상세액 조회 결과'},
-{id:'p4p',g:'d1x',cat:'cam',name:'DJI 오즈모 포켓 4P',where:'빅카메라 난바',yen:99000,krw:895000,refund:1,off:1,src:'일본 DJI 스토어 99,000엔부터 · 한국 출시가 895,000원'},
-{id:'pab',g:'d1d',cat:'pill',name:'파브론 골드',where:'⚠ 한국 반입 제한 성분',ban:1,off:1,src:'디히드로코데인이 들어 있어 오사카 총영사관이 반입 제한 예시로 든 제품'},
+{id:'p4p',img:'https://tshop.r10s.jp/dji-shop/cabinet/thum/6937224148321v_t2.jpg?fitin=275:275',g:'d1x',cat:'cam',name:'DJI 오즈모 포켓 4P',where:'빅카메라 난바',yen:99000,krw:895000,refund:1,off:1,src:'일본 DJI 스토어 99,000엔부터 · 한국 출시가 895,000원'},
+{id:'pab',img:'https://tshop.r10s.jp/ds-kotobukiya/cabinet/12908948/4987306045156.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'파브론 골드',where:'⚠ 한국 반입 제한 성분',ban:1,off:1,src:'디히드로코데인이 들어 있어 오사카 총영사관이 반입 제한 예시로 든 제품'},
 {id:'ori',g:'d1x',cat:'cup',name:'오리가미 핀',where:'블프 세일로 이미 구입',off:1}];
 const DR='드럭스토어 한 곳에서 세금 제외 5,000엔 이상이면 공항에서 10% 환급';
 
@@ -296,7 +330,7 @@ if(it.krw>0&&it.yen>0){o.save=it.krw-jp;o.pct=o.save/it.krw;o.be=(it.krw-(+it.ex
 if(it.low>0)o.lowW=(it.refund?it.low/1.1:it.low)*r+(+it.extra||0);
 return o}
 function pic(it){const ph=ld('ph_'+it.id,null),u=ph||(/^https:\/\//.test(it.img||'')?it.img:'');
-return`<div class="pic">${u?`<img alt="" loading="lazy" src="${esc(u)}" onerror="this.remove()">`:''}${u?'':`<svg><use href="#i-${esc(it.cat||'cup')}"/></svg>`}</div>`}
+return`<div class="pic"><svg><use href="#i-${esc(it.cat||'cup')}"/></svg>${u?`<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" onerror="this.remove()">`:''}</div>`}
 function saving(it,c){
 if(it.ban)return['bad','사지 마세요','한국 입국 때 세관에서 압수될 수 있어요.'];
 if(!(it.yen>0))return['na','일본 가격을 넣어 주세요','매장 가격표를 보고 아래 "가격·사진 고치기"에 입력하면 바로 계산돼요.'];
@@ -328,7 +362,7 @@ function renderDex(id){
 const O=order(),i=O.findIndex(x=>x.id===id);if(i<0){location.hash='#items';return}
 const it=O[i],c=calc(it),[cls,h,sub]=saving(it,c),pv=O[(i-1+O.length)%O.length],nx=O[(i+1)%O.length];
 $('#dex').innerHTML=`<article class="dex">
-<div class="dtop"><span class="led"></span><span class="dot"></span><span class="dot g"></span><a href="#edit" class="ea" id="ea">고치기</a><a href="#items">← 목록</a></div>
+<div class="dtop"><a href="#edit" class="ea" id="ea">고치기</a><a href="#items">← 목록</a></div>
 <h2 class="dname">${esc(it.name)}</h2><p class="dwhere">${esc(G[it.g]||'')}${it.where?' · '+esc(it.where):''}</p>
 <div class="dmain"><div class="screen">${pic(it)}<a class="nav p" href="#item-${esc(pv.id)}" aria-label="이전 물품">‹</a><a class="nav n" href="#item-${esc(nx.id)}" aria-label="다음 물품">›</a><span class="no2">No.${String(i+1).padStart(3,'0')} / ${O.length}</span></div>
 <nav class="rail">${Object.keys(G).filter(g=>O.some(x=>x.g===g)).map(g=>`<button type="button" data-go="${g}" aria-current="${g===it.g}">${esc(SG[g])}</button>`).join('')}</nav></div>
