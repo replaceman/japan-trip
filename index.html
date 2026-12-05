@@ -245,11 +245,11 @@ const DAYS=[
 ['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
 ['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
 ['16:55','히고바시 → 니시우메다','1정거장 · ALBi까지 도보 5분','move'],
-['17:05','몽벨 (ALBi 오사카)','포케터블 백팩 · 품번 미리 준비 · 30분 안에','buy'],
-['17:35','우메다에서 간단히 저녁','우동·규동·라멘 등 빨리 나오는 메뉴 ',''],
-['18:05','미도스지선 우메다 → 신사이바시','약 8분','move'],
-['18:15','드럭스토어 한 곳에서 몰아서 구매','약·화장품 14가지 · 물품 탭 체크리스트 보면서 · 여권 제시 · 세금 제외 5,000엔 이상이면 환급','buy'],
-['19:00','무인양품 캐리박스 (시간 남으면)','빅카메라·2050 Coffee는 여유 있을 때만','buy'],
+['17:05','몽벨 (ALBi 오사카)','가족 부탁 물건이 많아요 · 물품 탭 몽벨 목록 보면서 · 40분 안에','buy'],
+['17:45','우메다에서 간단히 저녁','우동·규동·라멘 등 빨리 나오는 메뉴 ',''],
+['18:10','미도스지선 우메다 → 신사이바시','약 8분','move'],
+['18:20','드럭스토어 한 곳에서 몰아서 구매','약·화장품 14가지 · 물품 탭 체크리스트 보면서 · 여권 제시 · 세금 제외 5,000엔 이상이면 환급','buy'],
+['19:05','무인양품 캐리박스 (시간 남으면)','빅카메라·2050 Coffee는 여유 있을 때만','buy'],
 ['19:30','1일차 쇼핑 마감','영수증 한 봉투에 정리','']]},
 {d:9,title:'2일차 · 12/9 수',sub:'쇼핑 없는 날',stops:[
 ['09:00','쇼핑 없는 날','기념품 정도만 · 저녁에 편의점 잠깐','']]},
@@ -257,7 +257,7 @@ const DAYS=[
 ['10:00','기요미즈데라 · 산넨자카 · 니넨자카','12:00 점심 전까지 · 스타벅스 니넨자카 야사카차야점 2WAY 컵 · 선생님 두 분 간식','buy'],
 ['16:00','간사이공항 이동','','move'],
 ['17:00','공항: 면세 환급 단말 먼저','수하물 맡기기 전에 여권 터치 → 수하물 → 출국심사','buy'],
-['17:30','루이비통 알마 BB','토스 엔화 결제 · 간식 못 샀으면 KIX DUTY FREE · 원화결제(DCC) 거절','buy'],
+['17:30','루이비통 · 명품 위시리스트','토스 엔화 결제 · 위시 물건 매장 위치 먼저 확인 · 원화결제(DCC) 거절','buy'],
 ['20:30','귀국 · 자진신고','관세청 앱으로 미리 신고 · 영수증 제시','']]}];
 
 const PREP=['네이버페이 머니 70만원 충전 · 해외결제 한도 확인','네이버 QR 이벤트 조건 확인 (1회 70만원? 알리페이+ 가맹점 인정?)','루이비통 LINE 에어포트 모드로 알마 BB 예약','몽벨 ALBi 재고 전화 (데이팩15 1133472 / 라이트팩10 1133469)','파브론·신루루A 대신 콘택(코데인 없는 제품)으로 결정','일본에 가져갈 상비약: 슈도에페드린 든 감기약(판콜·콜대원류) 빼기','여행자 세관신고 앱 설치','토스 엔화 30만엔 잔액 · 체크카드 해외결제 켜기'];
@@ -287,11 +287,11 @@ $('#now').innerHTML=h;
 }
 $('#now').addEventListener('change',e=>{const i=+e.target.dataset.p;if(isNaN(i))return;let d=ld('prep',[]);d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);sv('prep',d)});
 
-const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 신사이바시 드럭스토어',d1x:'1일차 · 무인양품 난바',d3k:'3일차 · 교토 니넨자카',d3a:'3일차 · 간사이공항',add:'직접 추가'};
-const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',d3k:'교토',d3a:'공항',add:'추가'};
+const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 신사이바시 드럭스토어',d1x:'1일차 · 무인양품 난바',d3k:'3일차 · 교토 니넨자카',d3a:'3일차 · 간사이공항',wish:'명품 위시리스트 (공항 매장 확인)',add:'직접 추가'};
+const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',d3k:'교토',d3a:'공항',wish:'위시',add:'추가'};
 const BASE=[
 {id:'glitch',g:'d1g',cat:'cup',name:'글리치 커피 원두',where:'히고바시 · 16:15',yen:1800,jpOnly:1,src:'2022년 기사 기준 100g 1,800엔부터'},
-{id:'dp15',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 데이팩 15',where:'품번 1133472',yen:5300,krw:79000,refund:1,src:'일본 발매가 5,300엔 · 한국가는 크림 거래가'},
+{id:'dp15',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 데이팩 15',where:'품번 1133472 · 10L/15L 중 선택',yen:5300,krw:79000,refund:1,src:'일본 발매가 5,300엔 · 한국가는 크림 거래가'},
 {id:'lp10',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 10',where:'품번 1133469',yen:5800,krw:65000,refund:1,src:'일본 발매가 5,800엔 · 한국가는 크림 거래가'},
 {id:'alg',img:'https://tshop.r10s.jp/ads01/cabinet/p01-3/4987188166048.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'알레그라 FX 28정',where:'비염약 · 펙소페나딘 단일 성분',yen:1383,low:1006,refund:1,src:'일본 온라인몰 1,383엔 · 최저가는 통판 최저가 약 1,006엔(가격 비교 사이트)'},
 {id:'kak',img:'https://tshop.r10s.jp/jetdrug/cabinet/p02-02/4987138394019-01.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'갈근탕 (葛根湯)',where:'초기 감기 · 비염이면 葛根湯加川芎辛夷',refund:1,src:'츠무라·크라시에 제품'},
@@ -311,6 +311,22 @@ const BASE=[
 {id:'sbx',img:'https://tshop.r10s.jp/w-import/cabinet/starbucks-01/starbucks-482.jpg?fitin=275:275',g:'d3k',cat:'cup',name:'스타벅스 2WAY 스테인리스 컵 355ml',where:'니넨자카 야사카차야점 · 12:00 전',yen:3000,src:'2026 봄 시즌 2WAY 355ml 3,000엔 기준 · 디자인마다 달라요'},
 {id:'snk',g:'d3k',cat:'cup',name:'선생님 두 분 간식',where:'교토 과자 · 못 사면 공항 KIX DUTY FREE',src:'2인분'},
 {id:'alma',g:'d3a',cat:'bag',name:'루이비통 알마 BB 모노그램',where:'토스 엔화 결제',yen:272000,krw:2880000,extra:570000,src:'일본 정가 299,200엔(세포함)에서 소비세를 뺀 추정 면세가 · 한국가 공식 홈페이지 · 세금은 관세청 예상세액 조회 결과'},
+{id:'mb20',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 20',where:'품번 1133471',src:'같은 시리즈 20L'},
+{id:'mbx',g:'d1m',cat:'bag',name:'몽벨 크로스백 (주우재 크로스백)',where:'블랙·블루·카키·네이비·퍼플 중 · 매장에 사진 보여주기'},
+{id:'mbc',g:'d1m',cat:'bag',name:'몽벨 동전지갑',where:'',yen:1400,src:'가족이 보내 준 정보 1,400엔'},
+{id:'mbk1',g:'d1m',cat:'pack',name:'키즈 리버시블 패딩 (100 사이즈)',where:'첫째 옷 · 키즈 옷은 100이면 무조건 OK'},
+{id:'mbk2',g:'d1m',cat:'pack',name:'아기 우주복',where:'둘째 · 있으면'},
+{id:'mbk3',g:'d1m',cat:'pack',name:'몽벨 키즈 백팩',where:'곰 얼굴 백팩 등'},
+{id:'mbk4',g:'d1m',cat:'pack',name:'몽벨 키즈 바람막이·패딩 (160 사이즈)',where:'키즈 160은 성인 여성도 입을 수 있어요'},
+{id:'w1',g:'wish',cat:'bag',name:'부쉐론 세르펑 보헴 펜던트 XS',where:'공항에 부쉐론 매장 있는지 확인'},
+{id:'w2',g:'wish',cat:'bag',name:'불가리 디바스 드림 목걸이 (자개)',where:'공항 불가리 (DFS)'},
+{id:'w3',g:'wish',cat:'bag',name:'루이비통 온더고 이스트 웨스트 (블랙)',where:'공항 루이비통'},
+{id:'w4',g:'wish',cat:'bag',name:'루이비통 온더고 (리버스 모노그램)',where:'공항 루이비통'},
+{id:'w5',g:'wish',cat:'bag',name:'루이비통 스피디 반둘리에 20 (블랙)',where:'공항 루이비통'},
+{id:'w6',g:'wish',cat:'bag',name:'루이비통 알마 BB 에피 (블랙)',where:'공항 루이비통 · 모노그램 알마 BB와 비교'},
+{id:'w7',g:'wish',cat:'bag',name:'루이비통 모노그램 숄더백 (사진 속 잠금장치 모델)',where:'매장에 사진 보여주고 모델명 확인'},
+{id:'w8',g:'wish',cat:'bag',name:'보테가 베네타 안디아모 스몰',where:'공항 보테가 베네타 (DFS)'},
+{id:'w9',g:'wish',cat:'bag',name:'셀린느 베사체 미니 (트리옹프 캔버스)',where:'공항에 셀린느 매장 있는지 확인'},
 {id:'p4p',img:'https://tshop.r10s.jp/dji-shop/cabinet/thum/6937224148321v_t2.jpg?fitin=275:275',g:'d1x',cat:'cam',name:'DJI 오즈모 포켓 4P',where:'빅카메라 난바',yen:99000,krw:895000,refund:1,off:1,src:'일본 DJI 스토어 99,000엔부터 · 한국 출시가 895,000원'},
 {id:'pab',img:'https://tshop.r10s.jp/ds-kotobukiya/cabinet/12908948/4987306045156.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'파브론 골드',where:'⚠ 한국 반입 제한 성분',ban:1,off:1,src:'디히드로코데인이 들어 있어 오사카 총영사관이 반입 제한 예시로 든 제품'},
 {id:'ori',g:'d1x',cat:'cup',name:'오리가미 핀',where:'블프 세일로 이미 구입',off:1}];
