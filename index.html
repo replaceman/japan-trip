@@ -72,73 +72,110 @@ button,input,select{font:inherit;font-size:16px}
 </main>
 
 <style>
-.fx{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.fx label{font-size:13px;color:var(--mute);display:block}
-.fx input{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700}
+.fx{margin:18px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx label{font-size:12px;color:var(--mute);display:block}
+.fx input{width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700}
 .fx input:focus{outline:none;border-color:var(--red)}
-.fx .note{grid-column:1/-1;font-size:13px;color:var(--mute)}
-.fx a{color:var(--blue)}
+.fx .note{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
 .fxb{margin-left:4px;border:1px solid var(--red);color:var(--red);background:none;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 18px}
-.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.sum span{display:block;font-size:13px;color:var(--mute)}
-.sum strong{font-size:clamp(20px,5vw,26px);font-weight:900}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.ih{display:flex;gap:12px;align-items:center}
-.ph{width:72px;height:72px;flex:none;border-radius:14px;background:var(--red2);display:grid;place-items:center;overflow:hidden;position:relative;cursor:pointer;border:0;padding:0}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph svg{width:40px;height:40px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ph input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.ih h3{font-size:17px;font-weight:700}
-.ih p{margin:2px 0 0;font-size:13px;color:var(--mute)}
-.rows{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px}
-.rows span:nth-child(odd){color:var(--mute)}
-.rows span:nth-child(even){text-align:right;font-weight:700}
-.ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ed label{font-size:11px;color:var(--mute)}
-.ed input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
-.verdict{border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500}
-.verdict strong{font-size:17px;display:block}
-.v-ok{background:light-dark(#e6f6ee,#123222);color:var(--ok)}.v-mid{background:var(--blue2);color:var(--blue)}.v-bad{background:var(--red2);color:var(--bad)}.v-na{background:var(--line);color:var(--mute)}
-.src{font-size:12px;color:var(--mute)}
-.del{align-self:flex-end;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px}
-.add{margin:22px 0 40px;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:16px}
-.add form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.add input,.add select{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.add button{background:var(--red);color:#fff;border:0;border-radius:10px;font-weight:700;min-height:44px;cursor:pointer}
-.add h3{margin-bottom:10px;font-size:18px}
-.flag{font-size:12px;color:var(--mute);margin-top:6px}
-.gh{grid-column:1/-1;font-size:19px;font-weight:900;margin:14px 0 0;padding-top:12px;border-top:3px solid var(--red)}
-.gh span{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:2px}
-.item.off{opacity:.6}.item.got{border-color:var(--ok)}.item.got h3{text-decoration:line-through}
-.acts{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.gotb{display:flex;gap:8px;align-items:center;font-weight:700;min-height:44px;cursor:pointer}
-.gotb input{width:24px;height:24px;accent-color:var(--ok)}
-.prog{margin:0 0 6px;font-size:15px;color:var(--mute)}.prog b{color:var(--ink);font-size:18px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 14px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sum span{display:block;font-size:12px;color:var(--mute)}
+.sum strong{font-size:clamp(18px,4.6vw,24px);font-weight:900}
+.find{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
+.find input{flex:1;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.find input:focus{outline:none;border-color:var(--red)}
+.find button{background:var(--red);color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:700;min-height:48px;cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;text-decoration:none;color:inherit;position:relative}
+.card .pic{aspect-ratio:1;border-radius:12px}
+.card b{display:block;font-size:14px;line-height:1.3;margin:8px 2px 2px}
+.card span{font-size:15px;font-weight:900;color:var(--red);margin:0 2px}
+.card .no{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;background:var(--card);border-radius:99px;padding:1px 7px;opacity:.85}
+.card.got{border-color:var(--ok)}.card.got::after{content:"✓";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:900}
+.pic{background:var(--red2);display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic svg{width:46%;height:46%;stroke:var(--red);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.empty{color:var(--mute);padding:24px 0;text-align:center}
+.add,.hid{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.add summary,.hid summary{font-weight:700;cursor:pointer;min-height:32px}
+.add form{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.add input,.add select{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.add .w{grid-column:1/-1}
+.add button{grid-column:1/-1;background:var(--red);color:#fff;border:0;border-radius:10px;font-weight:700;min-height:46px;cursor:pointer}
+.hid li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hid li small{display:block;color:var(--mute)}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px;flex:none}
 </style>
 <main id="items" class="wrap" hidden>
 <section class="fx">
 <div><label for="rate">환율 (원 / 100엔)</label><input id="rate" inputmode="decimal"></div>
-<div><label for="usd">환율 (원 / 1달러, 면세한도 계산용)</label><input id="usd" inputmode="decimal"></div>
-<p class="note"><span id="fxs">실시간 환율 불러오는 중…</span> <button type="button" id="fxb" class="fxb">실시간 환율로</button><br>숫자를 직접 바꾸면 그 값으로 고정돼요. 기준 환율은 은행 매매기준율과 비슷한 시장 환율이라, 카드 결제 때는 수수료만큼 조금 더 나와요.</p>
+<div><label for="usd">환율 (원 / 1달러)</label><input id="usd" inputmode="decimal"></div>
+<p class="note"><span id="fxs">실시간 환율 불러오는 중…</span> <button type="button" id="fxb" class="fxb">실시간 환율로</button><br>숫자를 직접 바꾸면 그 값으로 고정돼요.</p>
 </section>
 <section class="sum" id="sum"></section>
-<p class="prog"><b id="prog"></b> · 매장에서 하나씩 체크하세요</p>
-<section class="grid" id="list"></section>
-<section class="add"><h3>물품 추가</h3>
+<div class="find"><input id="q" type="search" placeholder="물품 검색 (이름·매장)" aria-label="물품 검색"><button type="button" id="addb">+ 추가</button></div>
+<div class="chips" id="chips"></div>
+<div class="cards" id="grid"></div>
+<details class="add" id="addbox"><summary>물품 추가하기</summary>
 <form id="addf">
-<input name="name" placeholder="물품명" required>
-<input name="where" placeholder="어디서 · 언제 (예: 1일차 난바)">
-<input name="yen" inputmode="numeric" placeholder="일본가 (엔)" required>
-<input name="krw" inputmode="numeric" placeholder="한국가 (원)">
-<select name="cat"><option value="bag">가방</option><option value="cam">전자기기</option><option value="pack">아웃도어</option><option value="cup">식품·커피</option><option value="pill">의약품</option></select>
-<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" name="refund" style="width:20px;height:20px"> 시내 매장 (10% 환급)</label>
-<button>추가</button>
-</form>
-<p class="flag">사진은 각 카드의 그림을 눌러 올릴 수 있어요. 입력한 가격과 사진은 이 기기의 브라우저에만 저장돼요.</p>
-</section>
+<input class="w" name="name" placeholder="물품명" required>
+<select name="g" class="w" id="addg"></select>
+<input name="yen" inputmode="numeric" placeholder="일본 평균가 (엔)">
+<input name="krw" inputmode="numeric" placeholder="한국 평균가 (원)">
+<input name="low" inputmode="numeric" placeholder="역대 최저가 (엔)">
+<select name="cat"><option value="pill">의약품</option><option value="cup">식품·화장품</option><option value="pack">아웃도어</option><option value="bag">가방·잡화</option><option value="cam">전자기기</option></select>
+<input class="w" name="img" placeholder="사진 주소 (https://… 선택)">
+<label class="w" style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" name="refund" style="width:20px;height:20px"> 시내 면세점 (공항에서 10% 환급)</label>
+<button>도감에 넣기</button>
+</form></details>
+<details class="hid" id="hid"></details>
 </main>
+
+<style>
+.dex{margin:16px 0 40px;background:var(--red);border-radius:26px 26px 22px 22px;padding:14px;box-shadow:0 10px 30px rgba(120,0,0,.25);color:#fff}
+.dtop{display:flex;align-items:center;gap:10px}
+.led{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe9ff,#1f8fd6 60%,#0b4f7a);border:3px solid #fff;flex:none}
+.dot{width:10px;height:10px;border-radius:50%;background:#ffd23f}.dot.g{background:#5fd49a}
+.dtop a{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;padding:8px 4px;min-height:40px;display:flex;align-items:center}
+.dname{font-size:clamp(22px,6vw,30px);font-weight:900;margin:12px 2px 2px}
+.dwhere{margin:0 2px 12px;font-size:14px;opacity:.9}
+.dmain{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px}
+.screen{background:#e9e4df;border-radius:16px 16px 16px 36px;padding:12px;position:relative}
+.screen .pic{aspect-ratio:1;border-radius:10px;background:#fff}
+.screen .pic svg{stroke:#c8141b}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(27,23,20,.78);color:#fff;font-size:24px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+.nav.p{left:4px}.nav.n{right:4px}
+.no2{position:absolute;bottom:16px;left:20px;background:#1b1714;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px}
+.rail{display:flex;flex-direction:column;gap:6px}
+.rail button{flex:1;min-height:44px;border:0;border-radius:0 12px 12px 0;background:#b30f15;color:#fff;font-size:12px;font-weight:700;cursor:pointer;padding:4px 2px;line-height:1.2;word-break:keep-all}
+.rail button[aria-current=true]{background:#fff;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:#1b1714;border-radius:12px;padding:10px 12px}
+.stats span{display:block;font-size:12px;color:#c9bfb6}
+.stats strong{font-size:clamp(17px,4.6vw,22px);font-weight:900;color:#fff}
+.stats small{display:block;font-size:12px;color:#a99f96;margin-top:2px}
+.save{margin-top:8px;background:#fff;color:#1b1714;border-radius:12px;padding:12px 14px;font-size:14px}
+.save strong{display:block;font-size:19px;font-weight:900}
+.save.ok strong{color:#0b7a46}.save.bad strong{color:#b3261e}.save.na strong{color:#6b625b}
+.bigchk{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px;background:#1b1714;border-radius:12px;min-height:56px;font-size:18px;font-weight:900;cursor:pointer}
+.bigchk input{width:28px;height:28px;accent-color:#5fd49a}
+.tolist{margin-top:8px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--red);border-radius:12px;min-height:52px;font-weight:900;text-decoration:none;font-size:17px}
+.edit{margin-top:10px;background:rgba(0,0,0,.18);border-radius:12px;padding:10px 12px}
+.edit summary{font-weight:700;cursor:pointer;min-height:32px}
+.edit .ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.edit label{font-size:12px;opacity:.9;display:block}
+.edit input{width:100%;padding:8px 10px;border:0;border-radius:8px;background:#fff;color:#1b1714}
+.edit .w{grid-column:1/-1}
+.edit p{font-size:12px;opacity:.85;margin:8px 0 0}
+.edit .rm{margin-top:10px;width:100%;min-height:44px;border:1px solid #fff;background:none;color:#fff;border-radius:10px;font-weight:700;cursor:pointer}
+.up{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:42px;border:1px dashed #fff;border-radius:8px;font-size:14px;cursor:pointer}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+</style>
+<main id="dex" class="wrap" hidden></main>
 
 <svg width="0" height="0" style="position:absolute">
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 9h14l-1.2 11H6.2z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><circle cx="12" cy="14" r="1.5"/></symbol>
@@ -206,82 +243,121 @@ $('#now').innerHTML=h;
 }
 $('#now').addEventListener('change',e=>{const i=+e.target.dataset.p;if(isNaN(i))return;let d=ld('prep',[]);d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);sv('prep',d)});
 
-const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 신사이바시 드럭스토어 (한 매장에 몰아서)',d1x:'1일차 · 신사이바시·난바 (시간 남으면)',d3k:'3일차 · 산넨자카·니넨자카 (교토)',d3a:'3일차 · 간사이공항 출국장',off:'안 사는 물건'};
-const D='1일차 · 신사이바시 드럭스토어',DR='드럭스토어 한 곳에서 세금 제외 5,000엔 이상이면 공항에서 10% 환급';
+const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 신사이바시 드럭스토어',d1x:'1일차 · 무인양품 난바',d3k:'3일차 · 교토 니넨자카',d3a:'3일차 · 간사이공항',add:'직접 추가'};
+const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',d3k:'교토',d3a:'공항',add:'추가'};
 const BASE=[
 {id:'glitch',g:'d1g',cat:'cup',name:'글리치 커피 원두',where:'히고바시 · 16:15',yen:1800,jpOnly:1,src:'2022년 기사 기준 100g 1,800엔부터'},
 {id:'dp15',g:'d1m',cat:'pack',name:'몽벨 포케터블 데이팩 15',where:'품번 1133472',yen:5300,krw:79000,refund:1,src:'일본 발매가 5,300엔 · 한국가는 크림 거래가'},
 {id:'lp10',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 10',where:'품번 1133469',yen:5800,krw:65000,refund:1,src:'일본 발매가 5,800엔 · 한국가는 크림 거래가'},
-{id:'alg',g:'d1d',cat:'pill',name:'알레그라 FX 28정',where:'비염약 · 펙소페나딘 단일 성분',yen:1383,refund:1,src:'일본 온라인몰 1,383엔(세포함) · 매장가는 다를 수 있어요'},
-{id:'kak',g:'d1d',cat:'pill',name:'갈근탕 (葛根湯)',where:'초기 감기 · 비염이면 葛根湯加川芎辛夷',yen:0,refund:1,src:'츠무라·크라시에 제품 · 매장에서 가격 입력'},
+{id:'alg',g:'d1d',cat:'pill',name:'알레그라 FX 28정',where:'비염약 · 펙소페나딘 단일 성분',yen:1383,low:1006,refund:1,src:'일본 온라인몰 1,383엔 · 최저가는 통판 최저가 약 1,006엔(가격 비교 사이트)'},
+{id:'kak',g:'d1d',cat:'pill',name:'갈근탕 (葛根湯)',where:'초기 감기 · 비염이면 葛根湯加川芎辛夷',refund:1,src:'츠무라·크라시에 제품'},
 {id:'contac',g:'d1d',cat:'pill',name:'신콘택 감기 종합 DX 지속성',where:'1인 1개 · 成分에 コデイン 없는지 확인',yen:1980,jpOnly:1,refund:1,src:'매장 사진 가격 1,980엔(세포함)'},
 {id:'lox',g:'d1d',cat:'pill',name:'록소닌S 하드겔 41g',where:'관절·근육 통증 바르는 스틱',yen:1848,refund:1,src:'일본 드럭스토어 온라인 1,848엔(세포함)'},
-{id:'chl',g:'d1d',cat:'pill',name:'클로마인-N 연고',where:'항생제·항진균제 연고',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'vro',g:'d1d',cat:'pill',name:'V로토 드라이가드 프리미엄',where:'안구건조 안약',yen:0,refund:1,src:'매장에서 가격 입력 (참고: V로토 프리미엄 1,650엔)'},
+{id:'chl',g:'d1d',cat:'pill',name:'클로마인-N 연고',where:'항생제·항진균제 연고',refund:1},
+{id:'vro',g:'d1d',cat:'pill',name:'V로토 드라이가드 프리미엄',where:'안구건조 안약',refund:1,src:'참고: V로토 프리미엄 1,650엔'},
 {id:'hep',g:'d1d',cat:'pill',name:'헤파리제 플러스 II',where:'간 피로 · 180정 기준',yen:4356,refund:1,src:'일본 온라인몰 180정 4,356엔'},
-{id:'bio',g:'d1d',cat:'pill',name:'비오스리 H 유산균',where:'',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'muh',g:'d1d',cat:'pill',name:'무히 S 연고',where:'가려움 · 스테로이드 없음',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'ace',g:'d1d',cat:'cup',name:'아세스 치약',where:'잇몸 치약',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'jab',g:'d1d',cat:'cup',name:'UHA 미각당 자바라 목캔디',where:'비염 사탕',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'lip',g:'d1d',cat:'cup',name:'반바스 립크림',where:'',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'tsu',g:'d1d',cat:'cup',name:'츠루리 포어 클렌징젤',where:'블랙헤드 제거',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'yus',g:'d1d',cat:'cup',name:'유스킨 핸드크림',where:'보이면 하나',yen:0,refund:1,src:'매장에서 가격 입력'},
-{id:'muji',g:'d1x',cat:'bag',name:'무인양품 소형 수납 캐리박스',where:'약통 용도 · 무인양품 난바',yen:1690,src:'직접 확인한 가격 1,690엔'},
-{id:'sbx',g:'d3k',cat:'cup',name:'스타벅스 2WAY 스테인리스 컵 355ml',where:'니넨자카 야사카차야점 추천 (교토 한정 굿즈)',yen:3000,src:'2026 봄 시즌 2WAY 355ml 3,000엔 기준 · 디자인마다 달라요'},
-{id:'snk',g:'d3k',cat:'cup',name:'선생님 두 분 간식',where:'교토 과자 · 못 사면 공항 KIX DUTY FREE',yen:0,src:'2인분 · 매장에서 가격 입력'},
+{id:'bio',g:'d1d',cat:'pill',name:'비오스리 H 유산균',where:'',refund:1},
+{id:'muh',g:'d1d',cat:'pill',name:'무히 S 연고',where:'가려움 · 스테로이드 없음',refund:1},
+{id:'ace',g:'d1d',cat:'cup',name:'아세스 치약',where:'잇몸 치약',refund:1},
+{id:'jab',g:'d1d',cat:'cup',name:'UHA 미각당 자바라 목캔디',where:'비염 사탕',refund:1},
+{id:'lip',g:'d1d',cat:'cup',name:'반바스 립크림',where:'',refund:1},
+{id:'tsu',g:'d1d',cat:'cup',name:'츠루리 포어 클렌징젤',where:'블랙헤드 제거',refund:1},
+{id:'yus',g:'d1d',cat:'cup',name:'유스킨 핸드크림',where:'보이면 하나',refund:1},
+{id:'muji',g:'d1x',cat:'bag',name:'무인양품 소형 수납 캐리박스',where:'약통 용도',yen:1690,src:'직접 확인한 가격 1,690엔'},
+{id:'sbx',g:'d3k',cat:'cup',name:'스타벅스 2WAY 스테인리스 컵 355ml',where:'니넨자카 야사카차야점 · 12:00 전',yen:3000,src:'2026 봄 시즌 2WAY 355ml 3,000엔 기준 · 디자인마다 달라요'},
+{id:'snk',g:'d3k',cat:'cup',name:'선생님 두 분 간식',where:'교토 과자 · 못 사면 공항 KIX DUTY FREE',src:'2인분'},
 {id:'alma',g:'d3a',cat:'bag',name:'루이비통 알마 BB 모노그램',where:'토스 엔화 결제',yen:272000,krw:2880000,extra:570000,src:'일본 정가 299,200엔(세포함)에서 소비세를 뺀 추정 면세가 · 한국가 공식 홈페이지 · 세금은 관세청 예상세액 조회 결과'},
-{id:'p4p',g:'off',cat:'cam',name:'DJI 오즈모 포켓 4P',where:'사려면 1일차 빅카메라 난바',yen:99000,krw:895000,refund:1,skip:1,src:'일본 DJI 스토어 99,000엔부터 · 한국 출시가 895,000원 · 사기로 하면 "목록에 넣기"'},
-{id:'pab',g:'off',cat:'pill',name:'파브론 골드',where:'한국 반입 제한 성분',yen:0,ban:1,src:'디히드로코데인 등이 들어 있어 오사카 총영사관이 반입 제한 예시로 든 제품 · 대신 콘택(코데인 없는 제품)'},
-{id:'ori',g:'off',cat:'cup',name:'오리가미 핀',where:'블프 세일로 이미 구입',yen:0,done:1,src:''}];
+{id:'p4p',g:'d1x',cat:'cam',name:'DJI 오즈모 포켓 4P',where:'빅카메라 난바',yen:99000,krw:895000,refund:1,off:1,src:'일본 DJI 스토어 99,000엔부터 · 한국 출시가 895,000원'},
+{id:'pab',g:'d1d',cat:'pill',name:'파브론 골드',where:'⚠ 한국 반입 제한 성분',ban:1,off:1,src:'디히드로코데인이 들어 있어 오사카 총영사관이 반입 제한 예시로 든 제품'},
+{id:'ori',g:'d1x',cat:'cup',name:'오리가미 핀',where:'블프 세일로 이미 구입',off:1}];
+const DR='드럭스토어 한 곳에서 세금 제외 5,000엔 이상이면 공항에서 10% 환급';
 
-const st={rate:ld('rate',830.73),usd:ld('usd',1335),ovr:ld('ovr',{}),added:ld('added',[]),got:ld('got',{}),inc:ld('inc',{})};
+const st={rate:ld('rate',830.73),usd:ld('usd',1335),ovr:ld('ovr',{}),added:ld('added',[]),got:ld('got',{}),vis:ld('vis',{}),q:'',f:''};
 $('#rate').value=st.rate;$('#usd').value=st.usd;
-const items=()=>[...BASE,...st.added].map(b=>({...b,...(st.ovr[b.id]||{})}));
+const all=()=>[...BASE,...st.added].map(b=>({g:'add',...b,...(st.ovr[b.id]||{})}));
+const shown=it=>it.id in st.vis?st.vis[it.id]:!it.off;
+const order=()=>{const L=all().filter(shown),k=Object.keys(G);return L.sort((a,b)=>k.indexOf(a.g)-k.indexOf(b.g))};
+const num=v=>+(String(v??'').replace(/[^\d.]/g,''))||0;
 
 function calc(it){
-const r=st.rate/100,net=it.refund?it.yen/1.1:it.yen,jp=net*r+(+it.extra||0);
+const r=st.rate/100,net=it.refund?(it.yen||0)/1.1:(it.yen||0),jp=net*r+(+it.extra||0);
 const o={net,jp};
 if(it.krw>0&&it.yen>0){o.save=it.krw-jp;o.pct=o.save/it.krw;o.be=(it.krw-(+it.extra||0))/net*100}
-return o;
-}
-function verdict(it,c){
-if(it.ban)return`<div class="verdict v-bad"><strong>사지 마세요</strong>한국 입국 때 세관에서 압수될 수 있어요.</div>`;
-if(it.done)return`<div class="verdict v-ok"><strong>이미 샀어요</strong>이번 여행 목록에서는 빠져요.</div>`;
-if(!(it.yen>0))return`<div class="verdict v-na"><strong>일본 가격을 입력하세요</strong>매장에서 가격표를 보고 아래 칸에 넣으면 바로 계산돼요.</div>`;
-if(it.jpOnly)return`<div class="verdict v-na"><strong>일본에서만 살 수 있어요</strong>한국 정식 판매가 없어 비교 대상이 없어요.</div>`;
-if(!(it.krw>0))return`<div class="verdict v-na"><strong>한국가를 입력하면 비교돼요</strong>쿠팡·올리브영 등 가격을 아래 칸에 넣어 보세요.</div>`;
-const be=c.be>0?`100엔당 <b class="num">${c.be.toFixed(0)}원</b> 이하일 때 이득`:'환율과 상관없이 한국이 더 싸요';
-if(c.pct>.05)return`<div class="verdict v-ok"><strong>${won(c.save)} 아껴요 (${Math.round(c.pct*100)}%)</strong>${be}</div>`;
-if(c.pct>-.02)return`<div class="verdict v-mid"><strong>한국과 거의 같아요 (${c.save>=0?'+':''}${won(c.save)})</strong>${be}</div>`;
-return`<div class="verdict v-bad"><strong>한국이 ${won(-c.save)} 더 싸요</strong>${be}</div>`;
-}
-function renderItems(){
-const L=items().map(it=>({...it,skip:it.id in st.inc?!st.inc[it.id]:it.skip}));let tY=0,tJ=0,tK=0,tS=0,tU=0,nB=0,nA=0;
-const act=it=>!it.ban&&!it.done&&!it.skip;
-L.forEach(it=>{if(!act(it))return;nA++;if(st.got[it.id])nB++;const c=calc(it);if(!(it.yen>0))return;tY+=+it.yen;tJ+=c.jp;tU+=c.net*st.rate/100;if(c.save!==undefined){tK+=+it.krw;tS+=c.save}});
-const order=[...Object.keys(G),'add'];
-$('#list').innerHTML=order.map(g=>{const grp=L.filter(it=>(it.g||'add')===g);if(!grp.length)return'';
-return`<h3 class="gh">${esc(G[g]||'직접 추가한 물품')}<span>${g==='d1d'?esc(DR):''}</span></h3>`+grp.map(card).join('')}).join('');
-$('#prog').textContent=`${nB} / ${nA}개 구매`;
-function card(it){const c=calc(it);
-const ph=ld('ph_'+it.id,null),off=!act(it);
-return`<article class="item ${off?'off':''} ${st.got[it.id]?'got':''}" data-id="${esc(it.id)}">
-<div class="ih"><label class="ph" title="사진 올리기">${ph?`<img alt="" src="${esc(ph)}">`:`<svg><use href="#i-${esc(it.cat)}"/></svg>`}<input type="file" accept="image/*" data-ph></label>
-<div><h3>${esc(it.name)}</h3><p>${esc(it.where)}</p></div></div>
-${!it.ban&&!it.done&&it.yen>0?`<div class="rows"><span>일본 결제가</span><span class="num">${yen(it.yen)}</span>
-${it.refund?`<span>공항 환급 후 (10% 환급)</span><span class="num">${yen(c.net)}</span>`:''}
-<span>원화 환산${+it.extra?' + 세금':''}</span><span class="num">${won(c.jp)}</span>
-<span>한국 구매가</span><span class="num">${it.krw>0?won(it.krw):'—'}</span></div>`:''}
-${verdict(it,c)}
-${!it.ban&&!it.done?`<div class="ed"><div><label>일본가(엔)</label><input data-f="yen" inputmode="numeric" value="${esc(it.yen||'')}"></div><div><label>한국가(원)</label><input data-f="krw" inputmode="numeric" value="${esc(it.krw||'')}"></div><div><label>세금 등(원)</label><input data-f="extra" inputmode="numeric" value="${esc(it.extra||'')}"></div></div>`:''}
-${it.src?`<p class="src">${esc(it.src)}</p>`:''}
-<div class="acts">${act(it)?`<label class="gotb"><input type="checkbox" data-got ${st.got[it.id]?'checked':''}> 샀어요</label>`:''}${BASE.some(b=>b.id===it.id&&b.skip)?`<button class="del" data-inc>${it.skip?'목록에 넣기':'목록에서 빼기'}</button>`:''}${String(it.id).startsWith('u')?'<button class="del" data-del>삭제</button>':''}</div>
-</article>`}
+if(it.low>0)o.lowW=(it.refund?it.low/1.1:it.low)*r+(+it.extra||0);
+return o}
+function pic(it){const ph=ld('ph_'+it.id,null),u=ph||(/^https:\/\//.test(it.img||'')?it.img:'');
+return`<div class="pic">${u?`<img alt="" loading="lazy" src="${esc(u)}" onerror="this.remove()">`:''}${u?'':`<svg><use href="#i-${esc(it.cat||'cup')}"/></svg>`}</div>`}
+function saving(it,c){
+if(it.ban)return['bad','사지 마세요','한국 입국 때 세관에서 압수될 수 있어요.'];
+if(!(it.yen>0))return['na','일본 가격을 넣어 주세요','매장 가격표를 보고 아래 "가격·사진 고치기"에 입력하면 바로 계산돼요.'];
+if(it.jpOnly)return['na','일본에서만 살 수 있어요','한국 정식 판매가 없어 비교 대상이 없어요.'];
+if(!(it.krw>0))return['na','한국 평균가를 넣으면 비교돼요','쿠팡·올리브영 가격을 넣어 보세요.'];
+const be=c.be>0?`100엔당 ${c.be.toFixed(0)}원 이하일 때 이득`:'환율과 상관없이 한국이 더 싸요';
+if(c.pct>.05)return['ok',`한국보다 ${won(c.save)} 저렴 (${Math.round(c.pct*100)}%)`,be];
+if(c.pct>-.02)return['na',`한국과 거의 같아요 (${c.save>=0?'+':''}${won(c.save)})`,be];
+return['bad',`한국이 ${won(-c.save)} 더 싸요`,be]}
+
+function renderSum(){
+let tY=0,tJ=0,tS=0,tU=0,nB=0;const L=order().filter(i=>!i.ban);
+L.forEach(it=>{if(st.got[it.id])nB++;const c=calc(it);if(!(it.yen>0))return;tY+=+it.yen;tJ+=c.jp;tU+=c.net*st.rate/100;if(c.save!==undefined)tS+=c.save});
 const over=tU/st.usd-800;
-$('#sum').innerHTML=`<div><span>일본 결제 합계</span><strong class="num">${yen(tY)}</strong></div><div><span>원화 환산 (환급·세금 반영)</span><strong class="num">${won(tJ)}</strong></div><div><span>한국에서 샀다면 (비교 가능 품목)</span><strong class="num">${won(tK)}</strong></div><div><span>아끼는 금액</span><strong class="num" style="color:${tS>=0?'var(--ok)':'var(--bad)'}">${won(tS)}</strong></div><div><span>귀국 면세한도 800달러</span><strong class="num" style="color:${over>0?'var(--bad)':'var(--ok)'}">${over>0?'$'+Math.round(over).toLocaleString()+' 초과':'한도 안'}</strong></div>`;
+$('#sum').innerHTML=`<div><span>구매 진행</span><strong class="num">${nB} / ${L.length}</strong></div><div><span>일본 결제 합계</span><strong class="num">${yen(tY)}</strong></div><div><span>원화 (환급·세금 반영)</span><strong class="num">${won(tJ)}</strong></div><div><span>한국보다 아끼는 돈</span><strong class="num" style="color:${tS>=0?'var(--ok)':'var(--bad)'}">${won(tS)}</strong></div><div><span>면세한도 800달러</span><strong class="num" style="color:${over>0?'var(--bad)':'var(--ok)'}">${over>0?'$'+Math.round(over).toLocaleString()+' 초과':'한도 안'}</strong></div>`}
+function renderList(){
+renderSum();
+const ks=Object.keys(G).filter(g=>order().some(i=>i.g===g));
+$('#chips').innerHTML=`<button type="button" data-c="" aria-pressed="${!st.f}">전체</button>`+ks.map(g=>`<button type="button" data-c="${g}" aria-pressed="${st.f===g}">${esc(SG[g])}</button>`).join('');
+const q=st.q.trim().toLowerCase(),O=order();
+const L=O.filter(it=>(!st.f||it.g===st.f)&&(!q||(it.name+' '+(it.where||'')+' '+G[it.g]).toLowerCase().includes(q)));
+$('#grid').innerHTML=L.length?L.map(it=>`<a class="card ${st.got[it.id]?'got':''}" href="#item-${esc(it.id)}">${pic(it)}<span class="no">No.${String(O.indexOf(it)+1).padStart(3,'0')}</span><b>${esc(it.name)}</b><span class="num">${it.ban?'사지 않기':it.yen>0?yen(it.yen):'가격 미정'}</span></a>`).join(''):`<p class="empty">찾는 물품이 없어요.</p>`;
+const H=all().filter(i=>!shown(i));
+$('#hid').innerHTML=`<summary>뺀 물품 ${H.length}개</summary><ul style="list-style:none;padding:0;margin:8px 0 0">${H.map(it=>`<li><span>${esc(it.name)}<small>${esc(it.where||'')}</small></span><button class="ghost" data-show="${esc(it.id)}">다시 넣기</button></li>`).join('')||'<li>없어요</li>'}</ul>`;
+$('#addg').innerHTML=Object.keys(G).map(g=>`<option value="${g}">${esc(G[g])}</option>`).join('')}
+
+function renderDex(id){
+const O=order(),i=O.findIndex(x=>x.id===id);if(i<0){location.hash='#items';return}
+const it=O[i],c=calc(it),[cls,h,sub]=saving(it,c),pv=O[(i-1+O.length)%O.length],nx=O[(i+1)%O.length];
+$('#dex').innerHTML=`<article class="dex">
+<div class="dtop"><span class="led"></span><span class="dot"></span><span class="dot g"></span><a href="#items">← 목록</a></div>
+<h2 class="dname">${esc(it.name)}</h2><p class="dwhere">${esc(G[it.g]||'')}${it.where?' · '+esc(it.where):''}</p>
+<div class="dmain"><div class="screen">${pic(it)}<a class="nav p" href="#item-${esc(pv.id)}" aria-label="이전 물품">‹</a><a class="nav n" href="#item-${esc(nx.id)}" aria-label="다음 물품">›</a><span class="no2">No.${String(i+1).padStart(3,'0')} / ${O.length}</span></div>
+<nav class="rail">${Object.keys(G).filter(g=>O.some(x=>x.g===g)).map(g=>`<button type="button" data-go="${g}" aria-current="${g===it.g}">${esc(SG[g])}</button>`).join('')}</nav></div>
+<div class="stats">
+<div><span>한국 평균가</span><strong class="num">${it.krw>0?won(it.krw):'—'}</strong><small>${it.krw>0?'':it.jpOnly?'한국 판매 없음':'입력 필요'}</small></div>
+<div><span>실시간 환율 기준</span><strong class="num">${it.yen>0?won(c.jp):'—'}</strong><small>${it.refund?'공항 10% 환급 반영':''}${+it.extra?' · 세금 '+won(it.extra)+' 포함':''}</small></div>
+<div><span>일본 평균가</span><strong class="num">${it.yen>0?yen(it.yen):'—'}</strong><small>세금 포함 매장가</small></div>
+<div><span>역대 최저가</span><strong class="num">${it.low>0?yen(it.low):'—'}</strong><small>${it.low>0?'약 '+won(c.lowW):'정보 없음 · 입력 가능'}</small></div></div>
+<div class="save ${cls}"><strong>${esc(h)}</strong>${esc(sub)}${it.g==='d1d'?'<br>'+esc(DR):''}</div>
+${it.ban?'':`<label class="bigchk"><input type="checkbox" id="gotc" ${st.got[it.id]?'checked':''}> 샀어요</label>`}
+<a class="tolist" href="#items">목록으로</a>
+<details class="edit"><summary>가격·사진 고치기</summary>
+<div class="ed"><div><label>일본 평균가 (엔)</label><input data-f="yen" inputmode="numeric" value="${esc(it.yen||'')}"></div><div><label>한국 평균가 (원)</label><input data-f="krw" inputmode="numeric" value="${esc(it.krw||'')}"></div><div><label>역대 최저가 (엔)</label><input data-f="low" inputmode="numeric" value="${esc(it.low||'')}"></div><div><label>세금 등 (원)</label><input data-f="extra" inputmode="numeric" value="${esc(it.extra||'')}"></div>
+<div class="w"><label>사진 주소 (https://…)</label><input data-f="img" value="${esc(it.img||'')}" placeholder="상품 페이지 사진을 길게 눌러 '이미지 주소 복사'"></div>
+<label class="up w">휴대폰 사진으로 바꾸기<input type="file" accept="image/*" id="phf"></label></div>
+${it.src?`<p>출처 · ${esc(it.src)}</p>`:''}
+<button type="button" class="rm" id="rmb">도감에서 빼기</button></details>
+</article>`;
+const dex=$('#dex');
+dex.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const f=O.find(x=>x.g===b.dataset.go);if(f)location.hash='#item-'+f.id});
+const g=$('#gotc');if(g)g.onchange=()=>{st.got[id]=g.checked;sv('got',st.got)};
+dex.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f,v=f==='img'?inp.value.trim():num(inp.value);
+const a=st.added.find(x=>x.id===id);if(a){a[f]=v;sv('added',st.added)}else{st.ovr[id]={...(st.ovr[id]||{}),[f]:v};sv('ovr',st.ovr)}renderDex(id);dex.querySelector('.edit').open=true});
+$('#phf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),s=320,k=Math.max(s/img.width,s/img.height);cv.width=cv.height=s;cv.getContext('2d').drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);sv('ph_'+id,cv.toDataURL('image/jpeg',.8));URL.revokeObjectURL(img.src);renderDex(id)};img.src=URL.createObjectURL(fl)};
+$('#rmb').onclick=()=>{st.vis[id]=false;sv('vis',st.vis);location.hash='#items'};
 }
-const num=v=>+(String(v).replace(/[^\d.]/g,''))||0;
-$('#rate').addEventListener('input',e=>{st.rate=num(e.target.value)||830.73;sv('rate',st.rate);sv('manual',true);$('#fxs').textContent='직접 입력한 환율 사용 중';renderItems()});
+let sx=0;$('#dex').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('#dex').addEventListener('touchend',e=>{if(e.target.closest('input,details'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70){const a=$('#dex .nav.'+(dx<0?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
+addEventListener('keydown',e=>{if($('#dex').hidden||e.target.closest('input'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('#dex .nav.'+(e.key==='ArrowRight'?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
+
+$('#q').addEventListener('input',e=>{st.q=e.target.value;renderList()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.f=b.dataset.c;renderList()});
+$('#hid').addEventListener('click',e=>{const id=e.target.dataset.show;if(!id)return;st.vis[id]=true;sv('vis',st.vis);renderList()});
+$('#addb').onclick=()=>{$('#addbox').open=true;$('#addbox').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#addf [name=name]').focus(),300)};
+$('#addf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+st.added.push({id:'u'+Date.now(),g:f.get('g'),cat:f.get('cat'),name:f.get('name'),where:'',yen:num(f.get('yen')),krw:num(f.get('krw')),low:num(f.get('low')),img:String(f.get('img')||'').trim(),refund:!!f.get('refund')});
+sv('added',st.added);e.target.reset();$('#addbox').open=false;renderList()});
+
+$('#rate').addEventListener('input',e=>{st.rate=num(e.target.value)||830.73;sv('rate',st.rate);sv('manual',true);$('#fxs').textContent='직접 입력한 환율 사용 중';renderList()});
+$('#usd').addEventListener('input',e=>{st.usd=num(e.target.value)||1335;sv('usd',st.usd);sv('manual',true);renderList()});
 async function getFx(){
 const srcs=[['https://open.er-api.com/v6/latest/JPY',j=>[j.rates.KRW,j.rates.KRW/j.rates.USD,j.time_last_update_unix*1000]],
 ['https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW,USD',j=>[j.rates.KRW,j.rates.KRW/j.rates.USD,Date.parse(j.date)]]];
@@ -292,30 +368,18 @@ if(!force&&ld('manual',false)){$('#fxs').textContent='직접 입력한 환율 �
 const x=await getFx();
 if(!x){$('#fxs').textContent='실시간 환율을 못 불러왔어요. 마지막 값으로 계산 중이에요.';return}
 st.rate=x.rate;st.usd=x.usd;sv('rate',st.rate);sv('usd',st.usd);sv('manual',false);$('#rate').value=st.rate;$('#usd').value=st.usd;
-const d=new Date(x.t||Date.now());$('#fxs').textContent=`실시간 환율 · ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`;renderItems()}
+const d=new Date(x.t||Date.now());$('#fxs').textContent=`실시간 환율 · ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`;route()}
 $('#fxb').addEventListener('click',()=>liveFx(true));
-$('#usd').addEventListener('input',e=>{st.usd=num(e.target.value)||1335;sv('usd',st.usd);sv('manual',true);renderItems()});
-$('#list').addEventListener('change',e=>{
-const card=e.target.closest('.item');if(!card)return;const id=card.dataset.id;
-if(e.target.dataset.got!==undefined){st.got[id]=e.target.checked;sv('got',st.got);renderItems();return}
-if(e.target.dataset.f){const f=e.target.dataset.f,v=num(e.target.value);
-const a=st.added.find(x=>x.id===id);if(a){a[f]=v;sv('added',st.added)}else{st.ovr[id]={...(st.ovr[id]||{}),[f]:v};sv('ovr',st.ovr)}renderItems()}
-if(e.target.dataset.ph!==undefined&&e.target.files[0]){const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=240,k=Math.max(s/img.width,s/img.height);c.width=c.height=s;c.getContext('2d').drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);sv('ph_'+id,c.toDataURL('image/jpeg',.8));URL.revokeObjectURL(img.src);renderItems()};img.src=URL.createObjectURL(e.target.files[0])}
-});
-$('#list').addEventListener('click',e=>{
-if(e.target.dataset.inc!==undefined){const id=e.target.closest('.item').dataset.id,b=BASE.find(x=>x.id===id);const cur=id in st.inc?st.inc[id]:!b.skip;st.inc[id]=!cur;sv('inc',st.inc);renderItems();return}
-if(e.target.dataset.del===undefined)return;const id=e.target.closest('.item').dataset.id;st.added=st.added.filter(x=>x.id!==id);sv('added',st.added);renderItems()});
-$('#addf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
-st.added.push({id:'u'+Date.now(),cat:f.get('cat'),name:f.get('name'),where:f.get('where')||'',yen:num(f.get('yen')),krw:num(f.get('krw')),extra:0,refund:!!f.get('refund'),src:''});
-sv('added',st.added);e.target.reset();renderItems()});
 
-function route(){const v=location.hash==='#items'?'items':'plan';
-$('#plan').hidden=v!=='plan';$('#items').hidden=v!=='items';
-$('#t-plan').toggleAttribute('aria-current',v==='plan');$('#t-items').toggleAttribute('aria-current',v==='items');
-if(v==='plan'){$('#t-plan').setAttribute('aria-current','page')}else{$('#t-items').setAttribute('aria-current','page')}}
+function route(){const h=location.hash;const v=h.startsWith('#item-')?'dex':h==='#items'?'items':'plan';
+$('#plan').hidden=v!=='plan';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';
+$('#t-plan').toggleAttribute('aria-current',v==='plan');$('#t-items').toggleAttribute('aria-current',v!=='plan');
+if(v==='plan')$('#t-plan').setAttribute('aria-current','page');else $('#t-items').setAttribute('aria-current','page');
+if(v==='items')renderList();if(v==='dex'){renderDex(decodeURIComponent(h.slice(6)));scrollTo(0,0)}}
 addEventListener('hashchange',route);
-route();renderNow();renderItems();liveFx();setInterval(renderNow,60000);setInterval(liveFx,600000);
+route();renderNow();liveFx();setInterval(renderNow,60000);setInterval(liveFx,600000);
 }
+
 </script>
 </body>
 </html>
