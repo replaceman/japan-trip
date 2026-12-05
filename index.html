@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>오사카 쇼핑 플랜</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -136,35 +136,40 @@ button,input,select{font:inherit;font-size:16px}
 </main>
 
 <style>
-.dex{margin:16px 0 40px;background:var(--red);border-radius:26px 26px 22px 22px;padding:14px;box-shadow:0 10px 30px rgba(120,0,0,.25);color:#fff}
+body.dm .top{display:none}#dex.wrap{padding:0;max-width:560px}
+.dex{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--red);border-radius:0 0 22px 22px;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));color:#fff}
 .dtop{display:flex;align-items:center;gap:10px}
 .led{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe9ff,#1f8fd6 60%,#0b4f7a);border:3px solid #fff;flex:none}
 .dot{width:10px;height:10px;border-radius:50%;background:#ffd23f}.dot.g{background:#5fd49a}
-.dtop a{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;padding:8px 4px;min-height:40px;display:flex;align-items:center}
-.dname{font-size:clamp(22px,6vw,30px);font-weight:900;margin:12px 2px 2px}
-.dwhere{margin:0 2px 12px;font-size:14px;opacity:.9}
-.dmain{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px}
-.screen{background:#e9e4df;border-radius:16px 16px 16px 36px;padding:12px;position:relative}
-.screen .pic{aspect-ratio:1;border-radius:10px;background:#fff}
+.dtop a{margin-left:auto;color:#fff;font-weight:700;text-decoration:none;padding:6px 4px;min-height:40px;display:flex;align-items:center}
+.dtop .ea{margin-left:0}
+.dname{font-size:clamp(19px,5.4vw,26px);font-weight:900;margin:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dwhere{margin:0 2px 8px;font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmain{flex:1;min-height:150px;display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px}
+.screen{background:#e9e4df;border-radius:14px 14px 14px 32px;padding:10px;position:relative;display:flex;min-height:0}
+.screen .pic{flex:1;width:100%;border-radius:10px;background:#fff}
+.screen .pic img{object-fit:contain}
 .screen .pic svg{stroke:#c8141b}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(27,23,20,.78);color:#fff;font-size:24px;font-weight:900;cursor:pointer;display:grid;place-items:center}
 .nav.p{left:4px}.nav.n{right:4px}
+.nav{text-decoration:none;line-height:1}
 .no2{position:absolute;bottom:16px;left:20px;background:#1b1714;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px}
 .rail{display:flex;flex-direction:column;gap:6px}
-.rail button{flex:1;min-height:44px;border:0;border-radius:0 12px 12px 0;background:#b30f15;color:#fff;font-size:12px;font-weight:700;cursor:pointer;padding:4px 2px;line-height:1.2;word-break:keep-all}
+.rail{overflow-y:auto}.rail button{flex:1;min-height:40px;border:0;border-radius:0 12px 12px 0;background:#b30f15;color:#fff;font-size:12px;font-weight:700;cursor:pointer;padding:4px 2px;line-height:1.2;word-break:keep-all}
 .rail button[aria-current=true]{background:#fff;color:var(--red)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.stats div{background:#1b1714;border-radius:12px;padding:10px 12px}
-.stats span{display:block;font-size:12px;color:#c9bfb6}
-.stats strong{font-size:clamp(17px,4.6vw,22px);font-weight:900;color:#fff}
-.stats small{display:block;font-size:12px;color:#a99f96;margin-top:2px}
-.save{margin-top:8px;background:#fff;color:#1b1714;border-radius:12px;padding:12px 14px;font-size:14px}
-.save strong{display:block;font-size:19px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;flex:none}
+.stats div{background:#1b1714;border-radius:10px;padding:6px 10px}
+.stats span{display:block;font-size:11px;color:#c9bfb6}
+.stats strong{font-size:clamp(15px,4.2vw,19px);font-weight:900;color:#fff;line-height:1.3}
+.stats small{display:block;font-size:11px;color:#a99f96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save{margin-top:6px;background:#fff;color:#1b1714;border-radius:10px;padding:7px 12px;font-size:12px;line-height:1.4;flex:none}
+.save strong{display:block;font-size:16px;font-weight:900}
 .save.ok strong{color:#0b7a46}.save.bad strong{color:#b3261e}.save.na strong{color:#6b625b}
-.bigchk{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px;background:#1b1714;border-radius:12px;min-height:56px;font-size:18px;font-weight:900;cursor:pointer}
+.dact{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;flex:none}
+.bigchk{display:flex;align-items:center;justify-content:center;gap:10px;background:#1b1714;border-radius:12px;min-height:50px;font-size:17px;font-weight:900;cursor:pointer}
 .bigchk input{width:28px;height:28px;accent-color:#5fd49a}
-.tolist{margin-top:8px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--red);border-radius:12px;min-height:52px;font-weight:900;text-decoration:none;font-size:17px}
-.edit{margin-top:10px;background:rgba(0,0,0,.18);border-radius:12px;padding:10px 12px}
+.tolist{display:flex;align-items:center;justify-content:center;background:#fff;color:var(--red);border-radius:12px;min-height:50px;font-weight:900;text-decoration:none;font-size:16px}
+.edit{margin:12px 12px 40px;background:var(--red);color:#fff;border-radius:14px;padding:10px 12px}
 .edit summary{font-weight:700;cursor:pointer;min-height:32px}
 .edit .ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .edit label{font-size:12px;opacity:.9;display:block}
@@ -317,35 +322,35 @@ function renderDex(id){
 const O=order(),i=O.findIndex(x=>x.id===id);if(i<0){location.hash='#items';return}
 const it=O[i],c=calc(it),[cls,h,sub]=saving(it,c),pv=O[(i-1+O.length)%O.length],nx=O[(i+1)%O.length];
 $('#dex').innerHTML=`<article class="dex">
-<div class="dtop"><span class="led"></span><span class="dot"></span><span class="dot g"></span><a href="#items">← 목록</a></div>
+<div class="dtop"><span class="led"></span><span class="dot"></span><span class="dot g"></span><a href="#edit" class="ea" id="ea">고치기</a><a href="#items">← 목록</a></div>
 <h2 class="dname">${esc(it.name)}</h2><p class="dwhere">${esc(G[it.g]||'')}${it.where?' · '+esc(it.where):''}</p>
 <div class="dmain"><div class="screen">${pic(it)}<a class="nav p" href="#item-${esc(pv.id)}" aria-label="이전 물품">‹</a><a class="nav n" href="#item-${esc(nx.id)}" aria-label="다음 물품">›</a><span class="no2">No.${String(i+1).padStart(3,'0')} / ${O.length}</span></div>
 <nav class="rail">${Object.keys(G).filter(g=>O.some(x=>x.g===g)).map(g=>`<button type="button" data-go="${g}" aria-current="${g===it.g}">${esc(SG[g])}</button>`).join('')}</nav></div>
 <div class="stats">
 <div><span>한국 평균가</span><strong class="num">${it.krw>0?won(it.krw):'—'}</strong><small>${it.krw>0?'':it.jpOnly?'한국 판매 없음':'입력 필요'}</small></div>
-<div><span>실시간 환율 기준</span><strong class="num">${it.yen>0?won(c.jp):'—'}</strong><small>${it.refund?'공항 10% 환급 반영':''}${+it.extra?' · 세금 '+won(it.extra)+' 포함':''}</small></div>
+<div><span>실시간 환율 기준</span><strong class="num">${it.yen>0?won(c.jp):'—'}</strong><small>${[it.refund?'공항 10% 환급 반영':'',+it.extra?'세금 '+won(it.extra)+' 포함':''].filter(Boolean).join(' · ')}</small></div>
 <div><span>일본 평균가</span><strong class="num">${it.yen>0?yen(it.yen):'—'}</strong><small>세금 포함 매장가</small></div>
 <div><span>역대 최저가</span><strong class="num">${it.low>0?yen(it.low):'—'}</strong><small>${it.low>0?'약 '+won(c.lowW):'정보 없음 · 입력 가능'}</small></div></div>
 <div class="save ${cls}"><strong>${esc(h)}</strong>${esc(sub)}${it.g==='d1d'?'<br>'+esc(DR):''}</div>
-${it.ban?'':`<label class="bigchk"><input type="checkbox" id="gotc" ${st.got[it.id]?'checked':''}> 샀어요</label>`}
-<a class="tolist" href="#items">목록으로</a>
-<details class="edit"><summary>가격·사진 고치기</summary>
+<div class="dact">${it.ban?'<span></span>':`<label class="bigchk"><input type="checkbox" id="gotc" ${st.got[it.id]?'checked':''}> 샀어요</label>`}<a class="tolist" href="#items">목록으로</a></div>
+</article>
+<details class="edit" id="edbox"><summary>가격·사진 고치기</summary>
 <div class="ed"><div><label>일본 평균가 (엔)</label><input data-f="yen" inputmode="numeric" value="${esc(it.yen||'')}"></div><div><label>한국 평균가 (원)</label><input data-f="krw" inputmode="numeric" value="${esc(it.krw||'')}"></div><div><label>역대 최저가 (엔)</label><input data-f="low" inputmode="numeric" value="${esc(it.low||'')}"></div><div><label>세금 등 (원)</label><input data-f="extra" inputmode="numeric" value="${esc(it.extra||'')}"></div>
 <div class="w"><label>사진 주소 (https://…)</label><input data-f="img" value="${esc(it.img||'')}" placeholder="상품 페이지 사진을 길게 눌러 '이미지 주소 복사'"></div>
 <label class="up w">휴대폰 사진으로 바꾸기<input type="file" accept="image/*" id="phf"></label></div>
 ${it.src?`<p>출처 · ${esc(it.src)}</p>`:''}
-<button type="button" class="rm" id="rmb">도감에서 빼기</button></details>
-</article>`;
+<button type="button" class="rm" id="rmb">도감에서 빼기</button></details>`;
 const dex=$('#dex');
 dex.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const f=O.find(x=>x.g===b.dataset.go);if(f)location.hash='#item-'+f.id});
+$('#ea').onclick=e=>{e.preventDefault();$('#edbox').open=true;$('#edbox').scrollIntoView({behavior:'smooth'})};
 const g=$('#gotc');if(g)g.onchange=()=>{st.got[id]=g.checked;sv('got',st.got)};
 dex.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f,v=f==='img'?inp.value.trim():num(inp.value);
-const a=st.added.find(x=>x.id===id);if(a){a[f]=v;sv('added',st.added)}else{st.ovr[id]={...(st.ovr[id]||{}),[f]:v};sv('ovr',st.ovr)}renderDex(id);dex.querySelector('.edit').open=true});
+const a=st.added.find(x=>x.id===id);if(a){a[f]=v;sv('added',st.added)}else{st.ovr[id]={...(st.ovr[id]||{}),[f]:v};sv('ovr',st.ovr)}renderDex(id);$('#edbox').open=true});
 $('#phf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),s=320,k=Math.max(s/img.width,s/img.height);cv.width=cv.height=s;cv.getContext('2d').drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);sv('ph_'+id,cv.toDataURL('image/jpeg',.8));URL.revokeObjectURL(img.src);renderDex(id)};img.src=URL.createObjectURL(fl)};
 $('#rmb').onclick=()=>{st.vis[id]=false;sv('vis',st.vis);location.hash='#items'};
 }
 let sx=0;$('#dex').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-$('#dex').addEventListener('touchend',e=>{if(e.target.closest('input,details'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70){const a=$('#dex .nav.'+(dx<0?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
+$('#dex').addEventListener('touchend',e=>{if(e.target.closest('input,details,.rail'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70){const a=$('#dex .nav.'+(dx<0?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
 addEventListener('keydown',e=>{if($('#dex').hidden||e.target.closest('input'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('#dex .nav.'+(e.key==='ArrowRight'?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
 
 $('#q').addEventListener('input',e=>{st.q=e.target.value;renderList()});
@@ -372,7 +377,7 @@ const d=new Date(x.t||Date.now());$('#fxs').textContent=`실시간 환율 · ${d
 $('#fxb').addEventListener('click',()=>liveFx(true));
 
 function route(){const h=location.hash;const v=h.startsWith('#item-')?'dex':h==='#items'?'items':'plan';
-$('#plan').hidden=v!=='plan';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';
+$('#plan').hidden=v!=='plan';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';document.body.classList.toggle('dm',v==='dex');
 $('#t-plan').toggleAttribute('aria-current',v==='plan');$('#t-items').toggleAttribute('aria-current',v!=='plan');
 if(v==='plan')$('#t-plan').setAttribute('aria-current','page');else $('#t-items').setAttribute('aria-current','page');
 if(v==='items')renderList();if(v==='dex'){renderDex(decodeURIComponent(h.slice(6)));scrollTo(0,0)}}
