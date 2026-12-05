@@ -225,8 +225,9 @@ body.dm .top{display:none}#dex.wrap{padding:0;max-width:560px}
 .tolist{background:var(--ink);color:var(--bg)}
 .edit{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .edit input{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.edit .rm{border-color:var(--bad);color:var(--bad)}.up{border-color:var(--line)}
-.dmain{grid-template-rows:minmax(0,1fr)}.rail{min-height:0}.rail button{min-height:34px;flex:1 1 0}
+.edit .rm{border-color:var(--bad);color:var(--bad)}
+.cp{display:inline-flex;align-items:center;min-height:30px;margin-top:2px;font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}.up{border-color:var(--line)}
+.dmain{grid-template-rows:minmax(0,1fr)}.rail{min-height:0}.rail button{min-height:30px;flex:1 1 0;font-size:11px}
 .fx summary span{flex:none}.fx summary b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <script>
@@ -291,8 +292,8 @@ const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (
 const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',d3k:'교토',d3a:'공항',wish:'위시',add:'추가'};
 const BASE=[
 {id:'glitch',g:'d1g',cat:'cup',name:'글리치 커피 원두',where:'히고바시 · 16:15',yen:1800,jpOnly:1,src:'2022년 기사 기준 100g 1,800엔부터'},
-{id:'dp15',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 데이팩 15',where:'품번 1133472 · 10L/15L 중 선택',yen:5300,krw:79000,refund:1,src:'일본 발매가 5,300엔 · 한국가는 크림 거래가'},
-{id:'lp10',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 10',where:'품번 1133469',yen:5800,krw:65000,refund:1,src:'일본 발매가 5,800엔 · 한국가는 크림 거래가'},
+{id:'dp15',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1133472_wrd.jpg',g:'d1m',cat:'pack',name:'몽벨 포케터블 데이팩 15',where:'품번 1133472 · 10L/15L 중 선택',yen:5300,krw:79000,refund:1,src:'일본 발매가 5,300엔 · 한국가는 크림 거래가'},
+{id:'lp10',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1133469_gn.jpg',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 10',where:'품번 1133469',yen:5800,krw:65000,refund:1,src:'일본 발매가 5,800엔 · 한국가는 크림 거래가'},
 {id:'alg',img:'https://tshop.r10s.jp/ads01/cabinet/p01-3/4987188166048.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'알레그라 FX 28정',where:'비염약 · 펙소페나딘 단일 성분',yen:1383,low:1006,refund:1,src:'일본 온라인몰 1,383엔 · 최저가는 통판 최저가 약 1,006엔(가격 비교 사이트)'},
 {id:'kak',img:'https://tshop.r10s.jp/jetdrug/cabinet/p02-02/4987138394019-01.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'갈근탕 (葛根湯)',where:'8포 기준 · 비염이면 葛根湯加川芎辛夷',refund:1,src:'라쿠텐 8포 835~939엔 (20포 약 2,100엔, 48포 약 4,700엔)',yen:900,low:835},
 {id:'contac',img:'https://tshop.r10s.jp/drugpure/cabinet/kihon71/4987977000522.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'신콘택 감기 종합 DX 지속성',where:'1인 1개 · 成分에 コデイン 없는지 확인',yen:1980,jpOnly:1,refund:1,src:'매장 사진 가격 1,980엔(세포함)'},
@@ -312,13 +313,13 @@ const BASE=[
 {id:'sbx',img:'https://tshop.r10s.jp/w-import/cabinet/starbucks-01/starbucks-482.jpg?fitin=275:275',g:'d3k',cat:'cup',name:'스타벅스 2WAY 스테인리스 컵 355ml',where:'니넨자카 야사카차야점 · 12:00 전',yen:3000,src:'2026 봄 시즌 2WAY 355ml 3,000엔 기준 · 디자인마다 달라요'},
 {id:'snk',g:'d3k',cat:'cup',name:'선생님 두 분 간식',where:'교토 과자 · 못 사면 공항 KIX DUTY FREE',src:'2인분'},
 {id:'alma',g:'d3a',cat:'bag',name:'루이비통 알마 BB 모노그램',where:'토스 엔화 결제',yen:272000,krw:2880000,extra:570000,src:'일본 정가 299,200엔(세포함)에서 소비세를 뺀 추정 면세가 · 한국가 공식 홈페이지 · 세금은 관세청 예상세액 조회 결과'},
-{id:'mb20',img:'https://tshop.r10s.jp/riverall/cabinet/variation/riv331.jpg?fitin=275:275',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 20',where:'품번 1133471',src:'몽벨 공식 6,200엔 (품번 1133471)',yen:6200},
-{id:'mbx',g:'d1m',cat:'bag',name:'몽벨 포케터블 라이트숄더 S (주우재 크로스백)',where:'품번 1123969 · 블랙·블루·다크그린·네이비·퍼플',yen:4800,refund:1,src:'몽벨 공식 4,800엔 · 사진 속 5가지 색과 같은 모델로 추정, 매장에서 사진으로 확인'},
-{id:'mbc',g:'d1m',cat:'bag',name:'몽벨 코인퍼스 (동전지갑)',where:'품번 1133374',yen:1400,src:'몽벨 공식 1,400엔'},
-{id:'mbk1',g:'d1m',cat:'pack',name:'다운파이버 리버시블 파카 키즈 100-130',where:'첫째 옷 · 100 사이즈 · 품번 1101752',yen:10800,refund:1,src:'몽벨 공식 10,800엔'},
-{id:'mbk2',g:'d1m',cat:'pack',name:'아기 우주복 (파우더 커버올 80-90)',where:'둘째 · 방한용 · 얇은 플리스는 4,400엔대',yen:9600,refund:1,src:'몽벨 공식 파우더 커버올 Baby 80-90 9,600엔 · 플리스 커버올 70-80 4,400엔'},
-{id:'mbk3',g:'d1m',cat:'pack',name:'몽벨 곰 백팩 (몽타베어 팩 키즈 6)',where:'품번 1133487 · 사진 속 곰 얼굴 가방',yen:5600,refund:1,src:'몽벨 공식 5,600엔'},
-{id:'mbk4',g:'d1m',cat:'pack',name:'키즈 바람막이 (윈드블라스트 파카 140-160)',where:'160 사이즈 · 품번 1103358 · 패딩은 별도',yen:6300,refund:1,src:'몽벨 공식 6,300엔'},
+{id:'mb20',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1133471_kh.jpg',g:'d1m',cat:'pack',name:'몽벨 포케터블 라이트 팩 20',where:'품번 1133471',src:'몽벨 공식 6,200엔 (품번 1133471)',yen:6200},
+{id:'mbx',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1123969_khgn.jpg',g:'d1m',cat:'bag',name:'몽벨 포케터블 라이트숄더 S (주우재 크로스백)',where:'품번 1123969 · 블랙·블루·다크그린·네이비·퍼플',yen:4800,refund:1,krw:59000,src:'몽벨 공식 4,800엔 · 한국가는 크림 S 블랙 발매가·거래가 약 59,000원 · 사진 속 5가지 색과 같은 모델로 추정, 매장에서 사진으로 확인'},
+{id:'mbc',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1133374_pu.jpg',g:'d1m',cat:'bag',name:'몽벨 코인퍼스 (동전지갑)',where:'품번 1133374',yen:1400,src:'몽벨 공식 1,400엔'},
+{id:'mbk1',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1101752_bk.jpg',g:'d1m',cat:'pack',name:'다운파이버 리버시블 파카 키즈 100-130',where:'첫째 옷 · 100 사이즈 · 품번 1101752',yen:10800,refund:1,src:'몽벨 공식 10,800엔'},
+{id:'mbk2',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1101766_bl.jpg',g:'d1m',cat:'pack',name:'아기 우주복 (파우더 커버올 80-90)',where:'둘째 · 방한용 · 얇은 플리스는 4,400엔대',yen:9600,refund:1,src:'몽벨 공식 파우더 커버올 Baby 80-90 9,600엔 · 플리스 커버올 70-80 4,400엔'},
+{id:'mbk3',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1133487_bk.jpg',g:'d1m',cat:'pack',name:'몽벨 곰 백팩 (몽타베어 팩 키즈 6)',where:'품번 1133487 · 사진 속 곰 얼굴 가방',yen:5600,refund:1,src:'몽벨 공식 5,600엔'},
+{id:'mbk4',img:'https://webshop.montbell.jp/common/images/product/prod_k/k_1103358_10.jpg',g:'d1m',cat:'pack',name:'키즈 바람막이 (윈드블라스트 파카 140-160)',where:'160 사이즈 · 품번 1103358 · 패딩은 별도',yen:6300,refund:1,src:'몽벨 공식 6,300엔'},
 {id:'w1',g:'wish',cat:'bag',name:'부쉐론 세르펑 보헴 펜던트 XS',where:'공항에 부쉐론 매장 있는지 확인',src:'공식 가격 확인 못 함 · 매장에서 입력'},
 {id:'w2',g:'wish',cat:'bag',name:'불가리 디바스 드림 목걸이 (자개)',where:'사진과 비슷한 기본 모델(359986) 기준 · 공항 불가리',yen:366000,src:'일본 공식가 402,600엔(세포함) ÷ 1.1 = 공항 면세 추정가 · 미니 펜던트는 271,700엔'},
 {id:'w3',g:'wish',cat:'bag',name:'루이비통 온더고 이스트 웨스트 (블랙)',where:'공항 루이비통',src:'루이비통 일본 공식 사이트가 외부 가격 조회를 막아 둬서 확인 못 함 · 매장에서 입력'},
@@ -348,6 +349,7 @@ if(it.low>0)o.lowW=(it.refund?it.low/1.1:it.low)*r+(+it.extra||0);
 return o}
 function pic(it){const ph=ld('ph_'+it.id,null),u=ph||(/^https:\/\//.test(it.img||'')?it.img:'');
 return`<div class="pic"><svg><use href="#i-${esc(it.cat||'cup')}"/></svg>${u?`<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" onerror="this.remove()">`:''}</div>`}
+const kq=it=>it.kq||it.name.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
 function saving(it,c){
 if(it.ban)return['bad','사지 마세요','한국 입국 때 세관에서 압수될 수 있어요.'];
 if(!(it.yen>0))return['na','일본 가격을 넣어 주세요','매장 가격표를 보고 아래 "가격·사진 고치기"에 입력하면 바로 계산돼요.'];
@@ -384,7 +386,7 @@ $('#dex').innerHTML=`<article class="dex">
 <div class="dmain"><div class="screen">${pic(it)}<a class="nav p" href="#item-${esc(pv.id)}" aria-label="이전 물품">‹</a><a class="nav n" href="#item-${esc(nx.id)}" aria-label="다음 물품">›</a><span class="no2">No.${String(i+1).padStart(3,'0')} / ${O.length}</span></div>
 <nav class="rail">${Object.keys(G).filter(g=>O.some(x=>x.g===g)).map(g=>`<button type="button" data-go="${g}" aria-current="${g===it.g}">${esc(SG[g])}</button>`).join('')}</nav></div>
 <div class="stats">
-<div><span>한국 평균가</span><strong class="num">${it.krw>0?won(it.krw):'—'}</strong><small>${it.krw>0?'':it.jpOnly?'한국 판매 없음':'입력 필요'}</small></div>
+<div><span>한국 평균가</span><strong class="num">${it.krw>0?won(it.krw):'—'}</strong><small>${it.krw>0?'':it.jpOnly?'한국 판매 없음':'입력 필요'}</small><a class="cp" href="https://www.coupang.com/np/search?q=${encodeURIComponent(kq(it))}" target="_blank" rel="noopener">쿠팡에서 찾기 ↗</a></div>
 <div><span>실시간 환율 기준</span><strong class="num">${it.yen>0?won(c.jp):'—'}</strong><small>${[it.refund?'공항 10% 환급 반영':'',+it.extra?'세금 '+won(it.extra)+' 포함':''].filter(Boolean).join(' · ')}</small></div>
 <div><span>일본 평균가</span><strong class="num">${it.yen>0?yen(it.yen):'—'}</strong><small>세금 포함 매장가</small></div>
 <div><span>역대 최저가</span><strong class="num">${it.low>0?yen(it.low):'—'}</strong><small>${it.low>0?'약 '+won(c.lowW):'정보 없음 · 입력 가능'}</small></div></div>
