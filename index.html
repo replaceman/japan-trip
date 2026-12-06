@@ -83,12 +83,28 @@ button,input,select{font:inherit;font-size:16px}
 .pin{width:26px;height:26px;border-radius:50%;background:#e5171f;color:#fff;font:900 13px/26px "Noto Sans KR",sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .medot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
 .mnote{font-size:12px;color:var(--mute);padding:0 12px 10px;margin:0}
+.mplan{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}
+.mplan button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:10px;padding:8px 6px;font-size:13px;font-weight:700;min-height:40px;cursor:pointer}
+.mplan button[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--red2)}
+.mplan p{flex-basis:100%;margin:0;font-size:12px;color:var(--mute)}
+.go{margin:0 10px 10px;border-radius:14px;background:var(--ink);color:var(--bg);padding:12px 14px}
+.go .k{font-size:12px;opacity:.7}.go h4{margin:2px 0 2px;font-size:18px}.go .how{font-size:13px;opacity:.85}
+.go .row{display:flex;gap:8px;margin-top:10px}
+.go a,.go button{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.go a{background:#1a73e8;color:#fff}.go button{background:rgba(255,255,255,.14);color:inherit}
+.go .back{flex:none;background:none;font-size:12px;font-weight:400;opacity:.7;min-height:0;padding:6px 0 0;text-decoration:underline}
+.mlist .leg{display:block;font-size:12px;color:var(--blue)}
+.mlist li.done{opacity:.45}.mlist li.done .n{background:#999}
+.mlist li.nx .n{background:#1a73e8;box-shadow:0 0 0 4px rgba(26,115,232,.2)}
+.pin.done{background:#999}.pin.nx{background:#1a73e8;transform:scale(1.2)}
 </style>
 <section class="mapbox" aria-label="쇼핑 동선 지도">
 <div class="mtop" id="mtabs"><button type="button" data-d="8">1일차 오사카</button><button type="button" data-d="10">3일차 교토·공항</button><button type="button" id="me">◎ 내 위치</button></div>
+<div class="mplan" id="mplan"><button type="button" data-p="a">신사이바시로 돌아오기</button><button type="button" data-p="b">우메다에서 끝내기</button><p id="mpsub"></p></div>
+<div class="go" id="go"></div>
 <div id="map"></div>
 <ol class="mlist" id="mlist"></ol>
-<p class="mnote" id="mnote">'구글 지도' 버튼을 누르면 지금 위치에서 그곳까지 대중교통 길찾기가 구글 지도 앱으로 열려요. 가게 위치는 근처로 표시했으니 정확한 길은 구글 지도에서 확인하세요.</p>
+<p class="mnote" id="mnote">'길찾기'를 누르면 지금 내 위치에서 그곳까지 구글 지도 앱이 열려요. 앱에서 '시작'을 누르면 네비처럼 안내해 줘요. 도착하면 '도착'을 눌러야 다음 곳으로 넘어가요.</p>
 </section>
 <div id="days"></div>
 <div class="tip"><b>11월부터 바뀐 면세</b> · 시내 매장은 세금 포함가로 결제하고, 출국 날 공항에서 <b>수하물 맡기기 전에</b> 면세 단말기에 여권을 대야 10%를 돌려받아요. 영수증은 한 봉투에 모아 두세요.</div>
@@ -266,17 +282,7 @@ const yen=n=>Math.round(n).toLocaleString('ko-KR')+'엔';
 const T=(d,h,m)=>new Date(2026,11,d,h,m);
 
 const DAYS=[
-{d:8,title:'1일차 · 12/8 화',sub:'신사이바시 저녁 시간이 유일한 시내 쇼핑 · 플랜 A는 우메다까지',stops:[
-['16:00','신사이바시·도톤보리 도착','일본문화체험이 끝나는 시간 먼저 확인 · 자유시간이 1시간 반보다 짧으면 플랜 B (우메다 생략, 드럭스토어·무인양품만)',''],
-['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
-['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
-['16:55','히고바시 → 니시우메다','1정거장 · ALBi까지 도보 5분','move'],
-['17:05','몽벨 (ALBi 오사카)','가족 부탁 물건이 많아요 · 물품 탭 몽벨 목록 보면서 · 40분 안에','buy'],
-['17:45','우메다에서 간단히 저녁','우동·규동·라멘 등 빨리 나오는 메뉴 ',''],
-['18:10','미도스지선 우메다 → 신사이바시','약 8분','move'],
-['18:20','마츠모토키요시에서 몰아서 구매','아네사 브러시 파우더는 여기만 팔아요 · 약·화장품 15가지 · 물품 탭 체크리스트 보면서 · 여권 제시 · 세금 제외 5,000엔 이상이면 환급','buy'],
-['19:05','무인양품 캐리박스 (시간 남으면)','빅카메라·2050 Coffee는 여유 있을 때만','buy'],
-['19:30','1일차 쇼핑 마감','영수증 한 봉투에 정리','']]},
+{d:8,title:'1일차 · 12/8 화',sub:'',stops:[]},
 {d:9,title:'2일차 · 12/9 수',sub:'쇼핑 없는 날',stops:[
 ['09:00','쇼핑 없는 날','기념품 정도만 · 저녁에 편의점 잠깐','']]},
 {d:10,title:'3일차 · 12/10 목',sub:'공항이 마지막 승부 · 결제 순서 중요',stops:[
@@ -286,6 +292,29 @@ const DAYS=[
 ['17:30','루이비통 · 명품 위시리스트','토스 엔화 결제 · 위시 물건 매장 위치 먼저 확인 · 원화결제(DCC) 거절','buy'],
 ['20:30','귀국 · 자진신고','관세청 앱으로 미리 신고 · 영수증 제시','']]}];
 
+const D8={
+a:{name:'신사이바시로 돌아오기',sub:'우메다에서 몽벨·저녁 → 신사이바시로 내려와 드럭스토어 · 집합 장소가 신사이바시·난바 쪽이면',stops:[
+['16:00','신사이바시·도톤보리 도착','일본문화체험이 끝나는 시간 먼저 확인 · 자유시간이 1시간 반보다 짧으면 우메다는 생략하고 드럭스토어·무인양품만',''],
+['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
+['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
+['16:55','히고바시 → 니시우메다','1정거장 · ALBi까지 도보 5분','move'],
+['17:05','몽벨 (ALBi 오사카)','가족 부탁 물건이 많아요 · 물품 탭 몽벨 목록 보면서 · 40분 안에','buy'],
+['17:45','우메다에서 간단히 저녁','우동·규동·라멘 등 빨리 나오는 메뉴 ',''],
+['18:10','미도스지선 우메다 → 신사이바시','약 8분','move'],
+['18:20','마츠모토키요시에서 몰아서 구매','아네사 브러시 파우더는 여기만 팔아요 · 약·화장품 15가지 · 물품 탭 체크리스트 보면서 · 여권 제시 · 세금 제외 5,000엔 이상이면 환급','buy'],
+['19:05','무인양품 캐리박스 (시간 남으면)','빅카메라·2050 Coffee는 여유 있을 때만','buy'],
+['19:30','1일차 쇼핑 마감','영수증 한 봉투에 정리','']]},
+b:{name:'우메다에서 끝내기',sub:'남쪽에서 북쪽으로 한 방향 · 쇼핑을 전부 우메다에서 끝내요 · 끝나고 집합 장소까지 지하철',stops:[
+['16:00','신사이바시·도톤보리 도착','일본문화체험이 끝나는 시간 먼저 확인 · 자유시간이 1시간 반보다 짧으면 글리치 생략하고 바로 우메다로',''],
+['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
+['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
+['16:55','히고바시 → 니시우메다','1정거장 · ALBi까지 도보 5분','move'],
+['17:05','몽벨 (ALBi 오사카)','가족 부탁 물건이 많아요 · 물품 탭 몽벨 목록 보면서 · 40분 안에','buy'],
+['17:45','마츠모토키요시 우메다에서 몰아서 구매','아네사 브러시 파우더 여기서 · 약·화장품 체크리스트 보면서 · 여권 제시 · 세금 제외 5,000엔 이상이면 환급','buy'],
+['18:30','무인양품 그랜드프론트 오사카','캐리박스 · 오사카역 북쪽 바로 옆','buy'],
+['18:50','오사카역 근처에서 저녁','쇼핑백 내려놓고 편하게 · 그랜드프론트·루쿠아 식당가',''],
+['19:30','1일차 쇼핑 마감 · 복귀','우메다역에서 미도스지선 · 영수증 한 봉투에 정리','move']]}};
+let P8=ld('p8','a');DAYS[0].stops=D8[P8].stops;DAYS[0].sub=D8[P8].sub;
 const PREP=['네이버페이 머니 70만원 충전 · 해외결제 한도 확인','네이버 QR 이벤트 조건 확인 (1회 70만원? 알리페이+ 가맹점 인정?)','루이비통 LINE 에어포트 모드로 알마 BB 예약','몽벨 ALBi 재고 전화 (데이팩15 1133472 / 라이트팩10 1133469)','파브론·신루루A 대신 콘택(코데인 없는 제품)으로 결정','일본에 가져갈 상비약: 슈도에페드린 든 감기약(판콜·콜대원류) 빼기','여행자 세관신고 앱 설치','토스 엔화 30만엔 잔액 · 체크카드 해외결제 켜기'];
 
 function renderDays(now){
@@ -313,7 +342,7 @@ $('#now').innerHTML=h;
 }
 $('#now').addEventListener('change',e=>{const i=+e.target.dataset.p;if(isNaN(i))return;let d=ld('prep',[]);d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);sv('prep',d)});
 
-const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 신사이바시 드럭스토어',d1x:'1일차 · 무인양품 난바',d3k:'3일차 · 교토 니넨자카',d3a:'3일차 · 간사이공항',wish:'명품 위시리스트 (공항 매장 확인)',add:'직접 추가'};
+const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 드럭스토어 (마츠모토키요시)',d1x:'1일차 · 무인양품',d3k:'3일차 · 교토 니넨자카',d3a:'3일차 · 간사이공항',wish:'명품 위시리스트 (공항 매장 확인)',add:'직접 추가'};
 const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',d3k:'교토',d3a:'공항',wish:'위시',add:'추가'};
 const BASE=[
 {id:'glitch',g:'d1g',cat:'cup',name:'글리치 커피 원두',where:'히고바시 · 16:15',yen:1800,jpOnly:1,src:'2022년 기사 기준 100g 1,800엔부터'},
@@ -474,30 +503,47 @@ if(v==='plan')$('#t-plan').setAttribute('aria-current','page');else $('#t-items'
 if(v==='plan')drawMap();if(v==='items')renderList();if(v==='dex'){renderDex(decodeURIComponent(h.slice(6)));scrollTo(0,0)}}
 addEventListener('hashchange',route);
 
-const MP={8:{c:[34.684,135.498],z:14,s:[
-['신사이바시역 (출발)',34.6752,135.5007,'心斎橋駅','16:00'],
-['글리치 커피 오사카',34.6925,135.4966,'GLITCH COFFEE OSAKA','16:15'],
-['몽벨 ALBi 오사카',34.7019,135.4953,'モンベル ALBi大阪','17:05'],
-['우메다 저녁',34.7028,135.4962,'大阪駅 レストラン','17:45'],
-['마츠모토키요시 신사이바시',34.6728,135.5013,'マツモトキヨシ 心斎橋','18:20'],
-['무인양품 (근처)',34.6716,135.5011,'無印良品 心斎橋','19:05'],
-['빅카메라 난바 (여유 있으면)',34.6669,135.5025,'ビックカメラ なんば','']]},
-10:{c:[34.75,135.5],z:9,s:[
-['스타벅스 니넨자카 야사카차야점',34.9983,135.7806,'スターバックス 京都二寧坂ヤサカ茶屋店','10:00'],
-['기요미즈데라 · 산넨자카',34.9949,135.7850,'清水寺','10:00'],
-['간사이공항 제1터미널',34.4347,135.2441,'関西国際空港 第1ターミナル','17:00']]}};
+// 각 곳: [이름, 위도, 경도, 구글 검색어, 시간, 가는 방법(t 대중교통 / w 도보), 설명]
+const S={
+st:['신사이바시역 (출발)',34.6752,135.5007,'心斎橋駅','16:00','',''],
+gl:['글리치 커피 오사카',34.6925,135.4966,'GLITCH COFFEE OSAKA','16:15','t','요츠바시선 신사이바시 → 히고바시 2정거장 · 약 10분'],
+mb:['몽벨 ALBi 오사카',34.7019,135.4953,'モンベル ALBi大阪','17:05','t','요츠바시선 히고바시 → 니시우메다 1정거장 + 도보 5분 (걸어도 17분)'],
+dnA:['우메다에서 저녁',34.7028,135.4962,'大阪駅 レストラン','17:45','w','도보 2분 · ALBi 안이나 오사카역 주변'],
+mkS:['마츠모토키요시 신사이바시',34.6728,135.5013,'マツモトキヨシ 心斎橋','18:20','t','미도스지선 우메다 → 신사이바시 약 8분'],
+mjS:['무인양품 (신사이바시)',34.6716,135.5011,'無印良品 心斎橋','19:05','w','도보 3분'],
+bc:['빅카메라 난바 (여유 있으면)',34.6669,135.5025,'ビックカメラ なんば','','w','도보 10분'],
+mkU:['마츠모토키요시 우메다',34.7030,135.4985,'マツモトキヨシ 梅田','17:45','w','도보 5분 · 오사카역·우메다역 주변 매장'],
+mjU:['무인양품 그랜드프론트 오사카',34.7046,135.4948,'無印良品 グランフロント大阪','18:30','w','도보 5분 · 오사카역 북쪽'],
+dnB:['오사카역 근처 저녁',34.7040,135.4957,'グランフロント大阪 レストラン','18:50','w','바로 옆 · 그랜드프론트·루쿠아 식당가'],
+sb:['스타벅스 니넨자카 야사카차야점',34.9983,135.7806,'スターバックス 京都二寧坂ヤサカ茶屋店','10:00','',''],
+km:['기요미즈데라 · 산넨자카',34.9949,135.7850,'清水寺','10:40','w','니넨자카 → 산넨자카 오르막 도보 5분'],
+kx:['간사이공항 제1터미널',34.4347,135.2441,'関西国際空港 第1ターミナル','17:00','t','단체 이동 · 도착하면 면세 환급 단말부터']};
+const MP={'8a':{stops:['st','gl','mb','dnA','mkS','mjS','bc'],line:1},'8b':{stops:['st','gl','mb','mkU','mjU','dnB'],line:1},'10':{stops:['sb','km','kx'],line:0}};
 let MAP=null,LY=null,ME=null,MD=new Date().getDate()===10?10:8,WATCH=null;
-const gm=q=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q);
+const mkey=()=>MD===8?'8'+P8:'10';
+const gm=(q,m)=>'https://www.google.com/maps/dir/?api=1&travelmode='+(m==='w'?'walking':'transit')+'&destination='+encodeURIComponent(q);
+const arr=()=>ld('arr_'+mkey(),MD===8?[0]:[]);
 function drawMap(){
-const D=MP[MD];$('#mtabs').querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===MD));
-$('#mlist').innerHTML=D.s.map((x,i)=>`<li><span class="n">${i+1}</span><span><b>${esc(x[0])}</b><small>${esc(x[4]||'')}</small></span><a href="${gm(x[3])}" target="_blank" rel="noopener">구글 지도</a></li>`).join('');
+const key=mkey(),D=MP[key],ss=D.stops.map(k=>S[k]),done=arr();
+const nx=ss.findIndex((x,i)=>!done.includes(i));
+$('#mtabs').querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===MD));
+$('#mplan').hidden=MD!==8;$('#mplan').querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===P8));$('#mpsub').textContent=D8[P8].sub;
+if(nx<0){$('#go').innerHTML=`<span class="k">오늘 동선</span><h4>전부 들렀어요</h4><div class="row"><button type="button" data-act="reset">처음부터 다시</button></div>`}
+else{const x=ss[nx];$('#go').innerHTML=`<span class="k">다음 목적지 · ${nx+1}/${ss.length}${x[4]?' · '+x[4]:''}</span><h4>${esc(x[0])}</h4>${x[6]?`<div class="how">${x[5]==='w'?'🚶 ':'🚇 '}${esc(x[6])}</div>`:''}<div class="row"><a href="${gm(x[3],x[5])}" target="_blank" rel="noopener">길찾기</a><button type="button" data-act="arrive" data-i="${nx}">도착 ✓</button></div>${done.length>(MD===8?1:0)?`<button type="button" class="back" data-act="undo">한 곳 되돌리기</button>`:''}`}
+$('#mlist').innerHTML=ss.map((x,i)=>`<li class="${done.includes(i)?'done':''} ${i===nx?'nx':''}"><span class="n">${i+1}</span><span><b>${esc(x[0])}</b><small>${esc(x[4]||'')}</small>${x[6]&&i?`<span class="leg">${x[5]==='w'?'🚶':'🚇'} ${esc(x[6])}</span>`:''}</span><a href="${gm(x[3],x[5])}" target="_blank" rel="noopener">길찾기</a></li>`).join('');
 if(!window.L)return;
 if(!MAP){MAP=L.map('map',{zoomControl:true,attributionControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP)}
 if(LY)LY.remove();LY=L.layerGroup().addTo(MAP);
-const pts=D.s.map(x=>[x[1],x[2]]);
-if(MD===8)L.polyline(pts,{color:'#e5171f',weight:3,opacity:.6,dashArray:'6 6'}).addTo(LY);
-D.s.forEach((x,i)=>L.marker([x[1],x[2]],{icon:L.divIcon({className:'',html:`<div class="pin">${i+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).bindPopup(`<b>${esc(x[0])}</b><br><a href="${gm(x[3])}" target="_blank" rel="noopener">구글 지도로 길찾기</a>`).addTo(LY));
+const pts=ss.map(x=>[x[1],x[2]]);
+if(D.line){L.polyline(pts,{color:'#999',weight:3,opacity:.6,dashArray:'6 6'}).addTo(LY);if(nx>0)L.polyline([pts[nx-1],pts[nx]],{color:'#1a73e8',weight:5,opacity:.85}).addTo(LY)}
+ss.forEach((x,i)=>L.marker([x[1],x[2]],{zIndexOffset:i===nx?500:0,icon:L.divIcon({className:'',html:`<div class="pin ${done.includes(i)?'done':''} ${i===nx?'nx':''}">${i+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).bindPopup(`<b>${esc(x[0])}</b><br><a href="${gm(x[3],x[5])}" target="_blank" rel="noopener">구글 지도로 길찾기</a>`).addTo(LY));
 MAP.fitBounds(L.latLngBounds(pts).pad(.15));setTimeout(()=>MAP.invalidateSize(),50)}
+$('#go').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const k='arr_'+mkey();let d=arr();
+if(b.dataset.act==='arrive')d=[...new Set([...d,+b.dataset.i])];
+if(b.dataset.act==='undo')d=d.length>(MD===8?1:0)?d.slice(0,-1):d;
+if(b.dataset.act==='reset')d=MD===8?[0]:[];
+sv(k,d);drawMap()});
+$('#mplan').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;P8=b.dataset.p;sv('p8',P8);DAYS[0].stops=D8[P8].stops;DAYS[0].sub=D8[P8].sub;renderNow();drawMap()});
 $('#mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;MD=+b.dataset.d;drawMap()});
 $('#me').onclick=()=>{
 if(!navigator.geolocation){$('#mnote').textContent='이 브라우저에서는 현재 위치를 쓸 수 없어요.';return}
