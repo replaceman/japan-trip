@@ -87,6 +87,13 @@ button,input,select{font:inherit;font-size:16px}
 .mplan button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:10px;padding:8px 6px;font-size:13px;font-weight:700;min-height:40px;cursor:pointer}
 .mplan button[aria-pressed=true]{border-color:var(--red);color:var(--red);background:var(--red2)}
 .mplan p{flex-basis:100%;margin:0;font-size:12px;color:var(--mute)}
+.meet{flex-basis:100%;display:flex;gap:6px;align-items:center}
+.meet label{flex:none;font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px}
+.meet input{border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:15px;min-height:40px;background:var(--bg);color:var(--ink);font-family:inherit}
+.meet #mpl{flex:1;min-width:0}
+.go .warn{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.12);font-size:13px}
+.go .warn b{color:#ffd54a}
+.mlist li.meetli .n{background:var(--ink)}
 .go{margin:0 10px 10px;border-radius:14px;background:var(--ink);color:var(--bg);padding:12px 14px}
 .go .k{font-size:12px;opacity:.7}.go h4{margin:2px 0 2px;font-size:18px}.go .how{font-size:13px;opacity:.85}
 .go .row{display:flex;gap:8px;margin-top:10px}
@@ -100,7 +107,7 @@ button,input,select{font:inherit;font-size:16px}
 </style>
 <section class="mapbox" aria-label="쇼핑 동선 지도">
 <div class="mtop" id="mtabs"><button type="button" data-d="8">1일차 오사카</button><button type="button" data-d="10">3일차 교토·공항</button><button type="button" id="me">◎ 내 위치</button></div>
-<div class="mplan" id="mplan"><button type="button" data-p="a">신사이바시로 돌아오기</button><button type="button" data-p="b">우메다에서 끝내기</button><p id="mpsub"></p></div>
+<div class="mplan" id="mplan"><button type="button" data-p="a">신사이바시로 돌아오기</button><button type="button" data-p="b">우메다에서 끝내기</button><p id="mpsub"></p><div class="meet"><label>집합 <input type="time" id="mt"></label><input id="mpl" placeholder="집합 장소 (예: 도톤보리 글리코 간판)" autocomplete="off"></div></div>
 <div class="go" id="go"></div>
 <div id="map"></div>
 <ol class="mlist" id="mlist"></ol>
@@ -293,7 +300,7 @@ const DAYS=[
 ['20:30','귀국 · 자진신고','관세청 앱으로 미리 신고 · 영수증 제시','']]}];
 
 const D8={
-a:{name:'신사이바시로 돌아오기',sub:'우메다에서 몽벨·저녁 → 신사이바시로 내려와 드럭스토어 · 집합 장소가 신사이바시·난바 쪽이면',stops:[
+a:{name:'신사이바시로 돌아오기',sub:'기본 동선 · 우메다에서 몽벨·저녁 → 신사이바시로 내려와 드럭스토어 · 단체 버스를 신사이바시·난바에서 탈 때',stops:[
 ['16:00','신사이바시·도톤보리 도착','일본문화체험이 끝나는 시간 먼저 확인 · 자유시간이 1시간 반보다 짧으면 우메다는 생략하고 드럭스토어·무인양품만',''],
 ['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
 ['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
@@ -303,8 +310,8 @@ a:{name:'신사이바시로 돌아오기',sub:'우메다에서 몽벨·저녁 �
 ['18:10','미도스지선 우메다 → 신사이바시','약 8분','move'],
 ['18:20','마츠모토키요시에서 몰아서 구매','아네사 브러시 파우더는 여기만 팔아요 · 약·화장품 15가지 · 물품 탭 체크리스트 보면서 · 여권 제시 · 세금 제외 5,000엔 이상이면 환급','buy'],
 ['19:05','무인양품 캐리박스 (시간 남으면)','빅카메라·2050 Coffee는 여유 있을 때만','buy'],
-['19:30','1일차 쇼핑 마감','영수증 한 봉투에 정리','']]},
-b:{name:'우메다에서 끝내기',sub:'남쪽에서 북쪽으로 한 방향 · 쇼핑을 전부 우메다에서 끝내요 · 끝나고 집합 장소까지 지하철',stops:[
+['19:30','집합 장소로 · 단체 버스','집합 시간이 정해지면 지도 위에 입력해 두세요 · 영수증 한 봉투에 정리','move']]},
+b:{name:'우메다에서 끝내기',sub:'단체 버스 없이 각자 숙소로 가도 될 때만 · 남쪽에서 북쪽으로 한 방향 · 쇼핑을 전부 우메다에서 끝내요',stops:[
 ['16:00','신사이바시·도톤보리 도착','일본문화체험이 끝나는 시간 먼저 확인 · 자유시간이 1시간 반보다 짧으면 글리치 생략하고 바로 우메다로',''],
 ['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
 ['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
@@ -523,14 +530,24 @@ let MAP=null,LY=null,ME=null,MD=new Date().getDate()===10?10:8,WATCH=null;
 const mkey=()=>MD===8?'8'+P8:'10';
 const gm=(q,m)=>'https://www.google.com/maps/dir/?api=1&travelmode='+(m==='w'?'walking':'transit')+'&destination='+encodeURIComponent(q);
 const arr=()=>ld('arr_'+mkey(),MD===8?[0]:[]);
+let MEET=ld('meet',{t:'',p:''});
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function meetWarn(nx){if(MD!==8||!MEET.t)return '';
+const [h,m]=MEET.t.split(':').map(Number),mm=h*60+m,now=new Date();
+let left='';if(now.getMonth()===11&&now.getDate()===8){const d=mm-(now.getHours()*60+now.getMinutes());left=d>=0?` · <b>${d>=60?Math.floor(d/60)+'시간 ':''}${d%60}분</b> 남음`:' · <b>집합 시간 지남</b>'}
+let tip='';
+if(P8==='a'&&nx>=1&&nx<=3)tip=`<br>드럭스토어 40분 + 이동 20분을 남기려면 늦어도 <b>${hm(mm-60)}</b>에 우메다에서 출발하세요.`;
+else if(P8==='a'&&nx>=4)tip=`<br>집합 장소까지 걷는 시간 10분을 빼면 <b>${hm(mm-10)}</b>까지 쇼핑할 수 있어요.`;
+else if(P8==='b')tip=`<br>우메다에서 집합 장소까지 20~30분 걸려요. 늦어도 <b>${hm(mm-30)}</b>에는 출발하세요.`;
+return `<div class="warn">집합 ${MEET.t}${MEET.p?' · '+esc(MEET.p):''}${left}${tip}</div>`}
 function drawMap(){
 const key=mkey(),D=MP[key],ss=D.stops.map(k=>S[k]),done=arr();
 const nx=ss.findIndex((x,i)=>!done.includes(i));
 $('#mtabs').querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===MD));
 $('#mplan').hidden=MD!==8;$('#mplan').querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===P8));$('#mpsub').textContent=D8[P8].sub;
 if(nx<0){$('#go').innerHTML=`<span class="k">오늘 동선</span><h4>전부 들렀어요</h4><div class="row"><button type="button" data-act="reset">처음부터 다시</button></div>`}
-else{const x=ss[nx];$('#go').innerHTML=`<span class="k">다음 목적지 · ${nx+1}/${ss.length}${x[4]?' · '+x[4]:''}</span><h4>${esc(x[0])}</h4>${x[6]?`<div class="how">${x[5]==='w'?'🚶 ':'🚇 '}${esc(x[6])}</div>`:''}<div class="row"><a href="${gm(x[3],x[5])}" target="_blank" rel="noopener">길찾기</a><button type="button" data-act="arrive" data-i="${nx}">도착 ✓</button></div>${done.length>(MD===8?1:0)?`<button type="button" class="back" data-act="undo">한 곳 되돌리기</button>`:''}`}
-$('#mlist').innerHTML=ss.map((x,i)=>`<li class="${done.includes(i)?'done':''} ${i===nx?'nx':''}"><span class="n">${i+1}</span><span><b>${esc(x[0])}</b><small>${esc(x[4]||'')}</small>${x[6]&&i?`<span class="leg">${x[5]==='w'?'🚶':'🚇'} ${esc(x[6])}</span>`:''}</span><a href="${gm(x[3],x[5])}" target="_blank" rel="noopener">길찾기</a></li>`).join('');
+else{const x=ss[nx];$('#go').innerHTML=`<span class="k">다음 목적지 · ${nx+1}/${ss.length}${x[4]?' · '+x[4]:''}</span><h4>${esc(x[0])}</h4>${x[6]?`<div class="how">${x[5]==='w'?'🚶 ':'🚇 '}${esc(x[6])}</div>`:''}<div class="row"><a href="${gm(x[3],x[5])}" target="_blank" rel="noopener">길찾기</a><button type="button" data-act="arrive" data-i="${nx}">도착 ✓</button></div>${meetWarn(nx)}${done.length>(MD===8?1:0)?`<button type="button" class="back" data-act="undo">한 곳 되돌리기</button>`:''}`}
+$('#mlist').innerHTML=ss.map((x,i)=>`<li class="${done.includes(i)?'done':''} ${i===nx?'nx':''}"><span class="n">${i+1}</span><span><b>${esc(x[0])}</b><small>${esc(x[4]||'')}</small>${x[6]&&i?`<span class="leg">${x[5]==='w'?'🚶':'🚇'} ${esc(x[6])}</span>`:''}</span><a href="${gm(x[3],x[5])}" target="_blank" rel="noopener">길찾기</a></li>`).join('')+(MD===8&&MEET.p?`<li class="meetli"><span class="n">집</span><span><b>${esc(MEET.p)}</b><small>집합${MEET.t?' '+MEET.t:''} · 단체 버스</small></span><a href="${gm(MEET.p,P8==='a'?'w':'t')}" target="_blank" rel="noopener">길찾기</a></li>`:'');
 if(!window.L)return;
 if(!MAP){MAP=L.map('map',{zoomControl:true,attributionControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP)}
 if(LY)LY.remove();LY=L.layerGroup().addTo(MAP);
@@ -543,6 +560,8 @@ if(b.dataset.act==='arrive')d=[...new Set([...d,+b.dataset.i])];
 if(b.dataset.act==='undo')d=d.length>(MD===8?1:0)?d.slice(0,-1):d;
 if(b.dataset.act==='reset')d=MD===8?[0]:[];
 sv(k,d);drawMap()});
+$('#mt').value=MEET.t;$('#mpl').value=MEET.p;
+$('#mplan').addEventListener('change',e=>{if(e.target.id==='mt'||e.target.id==='mpl'){MEET={t:$('#mt').value,p:$('#mpl').value.trim()};sv('meet',MEET);drawMap()}});
 $('#mplan').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;P8=b.dataset.p;sv('p8',P8);DAYS[0].stops=D8[P8].stops;DAYS[0].sub=D8[P8].sub;renderNow();drawMap()});
 $('#mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;MD=+b.dataset.d;drawMap()});
 $('#me').onclick=()=>{
@@ -555,7 +574,7 @@ if(!MAP||!window.L)return;
 if(!ME)ME=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="medot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000}).addTo(MAP);else ME.setLatLng(ll);
 if(first){MAP.setView(ll,Math.max(MAP.getZoom(),15));first=false}},
 err=>{$('#me').textContent='◎ 내 위치';$('#mnote').textContent=err.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 이 사이트의 위치 접근을 허용해 주세요.':'현재 위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요.'},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})};
-route();renderNow();liveFx();setInterval(renderNow,60000);setInterval(liveFx,600000);
+route();renderNow();liveFx();setInterval(renderNow,60000);setInterval(()=>{const w=$('#go .warn'),b=$('#go [data-act=arrive]');if(w&&b)w.outerHTML=meetWarn(+b.dataset.i)},60000);setInterval(liveFx,600000);
 }
 
 </script>
