@@ -36,7 +36,7 @@ button,input,select{font:inherit;font-size:16px}
 <header class="top"><div class="wrap">
 <h1>오사카 쇼핑 플랜</h1>
 <p>12월 8일 ~ 10일 · 오사카·교토 쇼핑 동선</p>
-<nav class="tabs"><a href="#plan" id="t-plan">일정·동선</a><a href="#items" id="t-items">물품·가격</a></nav>
+<nav class="tabs"><a href="#plan" id="t-plan">일정·동선</a><a href="#usj" id="t-usj">2일차 USJ</a><a href="#items" id="t-items">물품·가격</a></nav>
 </div></header>
 
 <style>
@@ -161,6 +161,67 @@ button,input,select{font:inherit;font-size:16px}
 .hid li small{display:block;color:var(--mute)}
 .ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px;flex:none}
 </style>
+<style>
+.uhero{position:relative;margin:18px 0 14px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#1b1714,#3a2a20);color:#fff;min-height:170px;display:flex;align-items:flex-end}
+.uhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.uhero div{position:relative;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.75));width:100%}
+.uhero h2{margin:0;font-size:24px;font-weight:900}.uhero p{margin:4px 0 0;font-size:14px;opacity:.9}
+.ubox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.ubox h3{margin:0 0 8px;font-size:19px;font-weight:900}
+.rain{background:var(--blue2);border-color:transparent}
+.uflow{list-style:none;margin:0;padding:0;counter-reset:u}
+.uflow li{counter-increment:u;position:relative;padding:8px 0 10px 38px;border-top:1px solid var(--line)}
+.uflow li:first-child{border-top:0}
+.uflow li::before{content:counter(u);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center}
+.uflow b{display:block;font-size:16px}.uflow span{color:var(--mute);font-size:14px}
+.ucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0 0 14px}
+.uc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.uc .ph{aspect-ratio:16/9;background:var(--bg);display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
+.uc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.uc .bd{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
+.uc h4{margin:0;font-size:17px;font-weight:900}
+.uc .meta{font-size:13px;font-weight:700;color:var(--red)}
+.uc p{margin:0;font-size:14px;color:var(--mute)}
+.uc .lk{margin-top:auto;padding-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.uc .lk a,.ulinks a{font-size:13px;font-weight:700;color:var(--blue);text-decoration:none;border:1px solid var(--blue);border-radius:99px;padding:6px 10px}
+.ulinks{list-style:none;margin:0;padding:0}.ulinks li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.ulinks li:first-child{border-top:0}.ulinks span{flex:1;font-size:14px}.ulinks small{display:block;color:var(--mute);font-size:12px}
+.credit{font-size:11px;color:var(--mute);margin:0 0 20px}
+</style>
+<main id="usj" class="wrap" hidden>
+<section class="uhero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Super_Nintendo_World_Theme_Park_at_USJ_Osaka_Evening_Sky.jpg?width=900" alt="슈퍼 닌텐도 월드 전경" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h2>2일차 · 유니버설 스튜디오 재팬</h2><p>12/9 수 · 이번 목표는 처음 가 보는 마리오 구역 + 겨울 이벤트</p></div></section>
+
+<section class="ubox rain"><h3>☔ 비 예보</h3><p style="margin:0;font-size:15px">교토·오사카 모두 비 올 확률 60% 안팎, 낮 최고 14도 정도예요. 줄은 대부분 바깥이라 <b>우산보다 일회용 우비</b>가 편하고, 놀이기구 탈 땐 우산을 접어야 해요. 폭우·강풍이면 <b>플라잉 다이너소어, 히포그리프, 할리우드 드림</b>처럼 바깥을 달리는 놀이기구는 멈출 수 있어요.</p></section>
+
+<section class="ubox"><h3>출발 전 체크</h3><ul class="chk" id="uchk"></ul></section>
+
+<section class="ubox"><h3>추천 순서</h3><ol class="uflow">
+<li><b>입장하자마자 앱부터</b><span>마리오 구역 정리권은 파크에 들어온 뒤에만, 공식 앱으로만 받을 수 있어요. 원하는 입장 시간을 골라 발권하고, 다 나가면 추첨권으로 바뀌어요.</span></li>
+<li><b>캐노피 교차로에서 오른쪽</b><span>슈퍼 닌텐도 월드는 파크 안쪽 깊숙이 있어요. 처음 가는 사람이 가장 많이 헷갈리는 갈림길이에요.</span></li>
+<li><b>정리권 시간 전엔 해리포터·주변 구역</b><span>호그스미드 겨울 장식은 이 시즌에만 볼 수 있어요. 이미 가 본 곳이라도 분위기가 달라요.</span></li>
+<li><b>정리권 시간에 마리오 구역</b><span>입구 근처 카트에서 파워 업 밴드 → 마리오 카트 → 요시 어드벤처 → 키 챌린지 → 안쪽 동키콩 컨트리 순서로 돌면 동선이 꼬이지 않아요.</span></li>
+<li><b>저녁엔 그래머시 파크 쇼</b><span>라이트 업 더 나이트 17:30 · 19:30, 조이 오브 라이츠 18:00 · 20:00. 단체 귀가 시간 안에 볼 수 있는 회차만 보세요.</span></li>
+</ol></section>
+
+<div class="ucards">
+<article class="uc"><div class="ph">🍄<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Super_Nintendo_World_Theme_Park_at_USJ_Osaka_Evening_Sky.jpg?width=600" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="bd"><h4>슈퍼 닌텐도 월드</h4><span class="meta">정리권 필수 · 앱 전용</span><p>마리오 구역(슈퍼 마리오 랜드)과 안쪽 동키콩 컨트리로 나뉘어요. 대표 놀이기구는 마리오 카트, 요시 어드벤처, 동키콩 크레이지 트롤리예요.</p><div class="lk"><a href="https://happyell.co.jp/ko/supernintendoworld-seiriken/" target="_blank" rel="noopener">정리권 받는 법</a><a href="https://happyell.co.jp/ko/supernintendoworld/" target="_blank" rel="noopener">입구→마리오 최단 경로</a></div></div></article>
+<article class="uc"><div class="ph">⌚</div><div class="bd"><h4>파워 업 밴드</h4><span class="meta">4,900엔 · 8종</span><p>손목에 차고 블록을 치면 코인이 모이고, 키 챌린지 게임 5곳과 쿠파 주니어 보스전은 밴드가 있어야 해요. 일행 중 아무도 없으면 체험 장소에 못 들어가요. 동키콩 쪽은 밴드 없이도 대부분 즐길 수 있어요.</p><div class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=USJ+パワーアップバンド" target="_blank" rel="noopener">사진 보기</a><a href="https://happyell.co.jp/ko/keychallenge/" target="_blank" rel="noopener">키 챌린지 공략</a></div></div></article>
+<article class="uc"><div class="ph">❄️</div><div class="bd"><h4>라이트 업 더 나이트</h4><span class="meta">17:30 · 19:30 · 약 30분 · 그래머시 파크</span><p>눈이 내리는 대형 겨울 야간 쇼예요. 전용 관람석은 1인 1,700엔부터 따로 팔아요. 시간은 날마다 바뀔 수 있으니 앱으로 확인하세요.</p><div class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=USJ+ライト・アップ・ザ・ナイト+2026" target="_blank" rel="noopener">사진 보기</a></div></div></article>
+<article class="uc"><div class="ph">✨</div><div class="bd"><h4>조이 오브 라이츠</h4><span class="meta">18:00 · 20:00 · 약 10분 · 그래머시 파크</span><p>빛과 음악에 맞춰 관람객이 보낸 메시지가 스크린에 뜨는 짧은 쇼예요. 앞의 쇼와 같은 장소라 이어서 보기 좋아요.</p><div class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=USJ+ジョイ・オブ・ライツ" target="_blank" rel="noopener">사진 보기</a></div></div></article>
+<article class="uc"><div class="ph">🏰<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Harry_Potter_and_the_Forbidden_Journey_USJ.JPG?width=600" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="bd"><h4>해리포터 겨울 시즌</h4><span class="meta">11/13 ~ 1/17</span><p>호그와트 성에 겨울 버전 프로젝션 매핑(호그와트 매지컬 나이트 윈터 매직)을 하고, 호그스미드가 겨울 장식으로 바뀌어요. 개구리 합창단 홀리데이 버전도 있어요. 매핑은 해가 진 뒤에 해요.</p><div class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=USJ+ホグワーツ・マジカル・ナイト+ウインター" target="_blank" rel="noopener">사진 보기</a></div></div></article>
+<article class="uc"><div class="ph">🎄</div><div class="bd"><h4>크리스마스 미니언 · 그리팅</h4><span class="meta">시즌 한정</span><p>입구 쪽에서 겨울 옷 입은 미니언, 미니언 파크에서 징글벨 미니언을 만날 수 있어요. 스누피·헬로키티 홀리데이 쇼와 록 버전 노래 쇼도 있어요.</p><div class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=USJ+ミニオン+ジングル・ベロー" target="_blank" rel="noopener">사진 보기</a></div></div></article>
+<article class="uc"><div class="ph">⭐</div><div class="bd"><h4>마리오 5주년 한정 스티커</h4><span class="meta">11/12 ~ 1/11</span><p>마리오 구역에서 스타를 찾으면 받는 스티커가 이 기간에만 한정 디자인이에요.</p></div></article>
+</div>
+
+<section class="ubox"><h3>자세히 볼 곳 (한국어)</h3><ul class="ulinks">
+<li><span>USJ 공식 · 유니버설 홀리데이 원더스<small>쇼·그리팅·음식 공식 정보</small></span><a href="https://www.usj.co.jp/web/ko/kr/events/christmas-2026/universal-holiday-wonders" target="_blank" rel="noopener">열기</a></li>
+<li><span>FUN! JAPAN 한국어 정리<small>해리포터 겨울 프로그램까지</small></span><a href="https://www.fun-japan.jp/ko/articles/14734" target="_blank" rel="noopener">열기</a></li>
+<li><span>해피엘 · 비 오는 날 공략<small>멈추는 놀이기구·복장·동선</small></span><a href="https://happyell.co.jp/ko/usjrainyday/" target="_blank" rel="noopener">열기</a></li>
+<li><span>해피엘 · 마리오 정리권 소진 시간<small>평일·주말 경향</small></span><a href="https://happyell.co.jp/ko/mario-seiriken/" target="_blank" rel="noopener">열기</a></li>
+<li><span>공식 일본어 페이지<small>번역 기능으로 · 최신 정보가 먼저 올라와요</small></span><a href="https://www.usj.co.jp/web/ja/jp/events/christmas-2026/universal-holiday-wonders" target="_blank" rel="noopener">열기</a></li>
+</ul></section>
+<p class="credit">사진: Wikimedia Commons (CC BY-SA). 쇼 시간은 바뀔 수 있으니 당일 USJ 공식 앱을 확인하세요.</p>
+</main>
 <main id="items" class="wrap" hidden>
 <details class="fx" id="fxbox"><summary><span>환율</span><b id="fxsum" class="num"></b></summary><div class="fxg">
 <div><label for="rate">환율 (원 / 100엔)</label><input id="rate" inputmode="decimal"></div>
@@ -290,8 +351,8 @@ const T=(d,h,m)=>new Date(2026,11,d,h,m);
 
 const DAYS=[
 {d:8,title:'1일차 · 12/8 화',sub:'',stops:[]},
-{d:9,title:'2일차 · 12/9 수',sub:'쇼핑 없는 날',stops:[
-['09:00','쇼핑 없는 날','기념품 정도만 · 저녁에 편의점 잠깐','']]},
+{d:9,title:'2일차 · 12/9 수',sub:'유니버설 스튜디오 · 쇼핑 없는 날',stops:[
+['09:00','유니버설 스튜디오','위 \'2일차 USJ\' 탭에서 순서·쇼 시간 확인 · 입장하자마자 앱으로 마리오 정리권','']]},
 {d:10,title:'3일차 · 12/10 목',sub:'공항이 마지막 승부 · 결제 순서 중요',stops:[
 ['10:00','기요미즈데라 · 산넨자카 · 니넨자카','12:00 점심 전까지 · 스타벅스 니넨자카 야사카차야점 2WAY 컵 · 선생님 두 분 간식','buy'],
 ['16:00','간사이공항 이동','','move'],
@@ -503,10 +564,13 @@ st.rate=x.rate;st.usd=x.usd;sv('rate',st.rate);sv('usd',st.usd);sv('manual',fals
 const d=new Date(x.t||Date.now());$('#fxs').textContent=`실시간 환율 · ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`;route()}
 $('#fxb').addEventListener('click',()=>liveFx(true));
 
-function route(){const h=location.hash;const v=h.startsWith('#item-')?'dex':h==='#items'?'items':'plan';
-$('#plan').hidden=v!=='plan';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';document.body.classList.toggle('dm',v==='dex');
-$('#t-plan').toggleAttribute('aria-current',v==='plan');$('#t-items').toggleAttribute('aria-current',v!=='plan');
-if(v==='plan')$('#t-plan').setAttribute('aria-current','page');else $('#t-items').setAttribute('aria-current','page');
+const UCHK=['USJ 공식 앱 설치하고 입장권 등록 (마리오 정리권은 앱에서만)','일회용 우비 · 여분 · 쇼핑백 덮을 비닐','보조배터리 (앱을 하루 종일 써요)','파워 업 밴드 살지 정하기 (4,900엔)','그날 단체 귀가 시간 확인 → 볼 수 있는 쇼 회차 정하기'];
+function renderUsj(){const d=ld('uchk',[]);$('#uchk').innerHTML=UCHK.map((p,i)=>`<li><label><input type="checkbox" data-u="${i}" ${d.includes(i)?'checked':''}><span>${esc(p)}</span></label></li>`).join('')}
+$('#uchk').addEventListener('change',e=>{const i=+e.target.dataset.u;if(isNaN(i))return;let d=ld('uchk',[]);d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);sv('uchk',d)});
+function route(){const h=location.hash;const v=h.startsWith('#item-')?'dex':h==='#items'?'items':h==='#usj'?'usj':'plan';
+$('#plan').hidden=v!=='plan';$('#usj').hidden=v!=='usj';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';document.body.classList.toggle('dm',v==='dex');
+['plan','usj','items'].forEach(k=>$('#t-'+k).removeAttribute('aria-current'));$('#t-'+(v==='dex'?'items':v)).setAttribute('aria-current','page');
+if(v==='usj')renderUsj();
 if(v==='plan')drawMap();if(v==='items')renderList();if(v==='dex'){renderDex(decodeURIComponent(h.slice(6)));scrollTo(0,0)}}
 addEventListener('hashchange',route);
 
