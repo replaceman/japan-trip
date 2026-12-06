@@ -22,6 +22,7 @@ h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 button,input,select{font:inherit;font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 <style>
@@ -67,6 +68,28 @@ button,input,select{font:inherit;font-size:16px}
 </style>
 <main id="plan" class="wrap" hidden>
 <section class="now" id="now"><span class="lab">지금 할 일</span><h2>불러오는 중…</h2></section>
+<style>
+.mapbox{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mtop{display:flex;gap:6px;padding:10px;align-items:center;flex-wrap:wrap}
+.mtop button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 14px;font-size:14px;min-height:40px;cursor:pointer}
+.mtop button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mtop #me{margin-left:auto;border-color:var(--blue);color:var(--blue);font-weight:700}
+#map{height:min(58vh,420px);background:#e8e4df}
+.mlist{list-style:none;margin:0;padding:4px 12px 10px}
+.mlist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.mlist .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center}
+.mlist b{display:block;font-size:15px}.mlist small{color:var(--mute);font-size:12px}
+.mlist a{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none;border:1px solid var(--blue);border-radius:99px;padding:6px 10px;min-height:36px;display:flex;align-items:center}
+.pin{width:26px;height:26px;border-radius:50%;background:#e5171f;color:#fff;font:900 13px/26px "Noto Sans KR",sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.medot{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
+.mnote{font-size:12px;color:var(--mute);padding:0 12px 10px;margin:0}
+</style>
+<section class="mapbox" aria-label="쇼핑 동선 지도">
+<div class="mtop" id="mtabs"><button type="button" data-d="8">1일차 오사카</button><button type="button" data-d="10">3일차 교토·공항</button><button type="button" id="me">◎ 내 위치</button></div>
+<div id="map"></div>
+<ol class="mlist" id="mlist"></ol>
+<p class="mnote" id="mnote">'구글 지도' 버튼을 누르면 지금 위치에서 그곳까지 대중교통 길찾기가 구글 지도 앱으로 열려요. 가게 위치는 근처로 표시했으니 정확한 길은 구글 지도에서 확인하세요.</p>
+</section>
 <div id="days"></div>
 <div class="tip"><b>11월부터 바뀐 면세</b> · 시내 매장은 세금 포함가로 결제하고, 출국 날 공항에서 <b>수하물 맡기기 전에</b> 면세 단말기에 여권을 대야 10%를 돌려받아요. 영수증은 한 봉투에 모아 두세요.</div>
 </main>
@@ -231,6 +254,7 @@ body.dm .top{display:none}#dex.wrap{padding:0;max-width:560px}
 .dmain{grid-template-rows:minmax(0,1fr)}.rail{min-height:0}.rail button{min-height:30px;flex:1 1 0;font-size:11px}
 .fx summary span{flex:none}.fx summary b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -446,8 +470,44 @@ function route(){const h=location.hash;const v=h.startsWith('#item-')?'dex':h===
 $('#plan').hidden=v!=='plan';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';document.body.classList.toggle('dm',v==='dex');
 $('#t-plan').toggleAttribute('aria-current',v==='plan');$('#t-items').toggleAttribute('aria-current',v!=='plan');
 if(v==='plan')$('#t-plan').setAttribute('aria-current','page');else $('#t-items').setAttribute('aria-current','page');
-if(v==='items')renderList();if(v==='dex'){renderDex(decodeURIComponent(h.slice(6)));scrollTo(0,0)}}
+if(v==='plan')drawMap();if(v==='items')renderList();if(v==='dex'){renderDex(decodeURIComponent(h.slice(6)));scrollTo(0,0)}}
 addEventListener('hashchange',route);
+
+const MP={8:{c:[34.684,135.498],z:14,s:[
+['신사이바시역 (출발)',34.6752,135.5007,'心斎橋駅','16:00'],
+['글리치 커피 오사카',34.6925,135.4966,'GLITCH COFFEE OSAKA','16:15'],
+['몽벨 ALBi 오사카',34.7019,135.4953,'モンベル ALBi大阪','17:05'],
+['우메다 저녁',34.7028,135.4962,'大阪駅 レストラン','17:45'],
+['마츠모토키요시 신사이바시',34.6728,135.5013,'マツモトキヨシ 心斎橋','18:20'],
+['무인양품 (근처)',34.6716,135.5011,'無印良品 心斎橋','19:05'],
+['빅카메라 난바 (여유 있으면)',34.6669,135.5025,'ビックカメラ なんば','']]},
+10:{c:[34.75,135.5],z:9,s:[
+['스타벅스 니넨자카 야사카차야점',34.9983,135.7806,'スターバックス 京都二寧坂ヤサカ茶屋店','10:00'],
+['기요미즈데라 · 산넨자카',34.9949,135.7850,'清水寺','10:00'],
+['간사이공항 제1터미널',34.4347,135.2441,'関西国際空港 第1ターミナル','17:00']]}};
+let MAP=null,LY=null,ME=null,MD=new Date().getDate()===10?10:8,WATCH=null;
+const gm=q=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q);
+function drawMap(){
+const D=MP[MD];$('#mtabs').querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===MD));
+$('#mlist').innerHTML=D.s.map((x,i)=>`<li><span class="n">${i+1}</span><span><b>${esc(x[0])}</b><small>${esc(x[4]||'')}</small></span><a href="${gm(x[3])}" target="_blank" rel="noopener">구글 지도</a></li>`).join('');
+if(!window.L)return;
+if(!MAP){MAP=L.map('map',{zoomControl:true,attributionControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(MAP)}
+if(LY)LY.remove();LY=L.layerGroup().addTo(MAP);
+const pts=D.s.map(x=>[x[1],x[2]]);
+if(MD===8)L.polyline(pts,{color:'#e5171f',weight:3,opacity:.6,dashArray:'6 6'}).addTo(LY);
+D.s.forEach((x,i)=>L.marker([x[1],x[2]],{icon:L.divIcon({className:'',html:`<div class="pin">${i+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).bindPopup(`<b>${esc(x[0])}</b><br><a href="${gm(x[3])}" target="_blank" rel="noopener">구글 지도로 길찾기</a>`).addTo(LY));
+MAP.fitBounds(L.latLngBounds(pts).pad(.15));setTimeout(()=>MAP.invalidateSize(),50)}
+$('#mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;MD=+b.dataset.d;drawMap()});
+$('#me').onclick=()=>{
+if(!navigator.geolocation){$('#mnote').textContent='이 브라우저에서는 현재 위치를 쓸 수 없어요.';return}
+$('#me').textContent='찾는 중…';
+if(WATCH!==null)navigator.geolocation.clearWatch(WATCH);
+let first=true;
+WATCH=navigator.geolocation.watchPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];$('#me').textContent='◎ 내 위치';
+if(!MAP||!window.L)return;
+if(!ME)ME=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="medot"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:1000}).addTo(MAP);else ME.setLatLng(ll);
+if(first){MAP.setView(ll,Math.max(MAP.getZoom(),15));first=false}},
+err=>{$('#me').textContent='◎ 내 위치';$('#mnote').textContent=err.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 이 사이트의 위치 접근을 허용해 주세요.':'현재 위치를 찾지 못했어요. 잠시 뒤 다시 눌러 주세요.'},{enableHighAccuracy:true,maximumAge:15000,timeout:20000})};
 route();renderNow();liveFx();setInterval(renderNow,60000);setInterval(liveFx,600000);
 }
 
