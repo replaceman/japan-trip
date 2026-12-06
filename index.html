@@ -114,6 +114,30 @@ button,input,select{font:inherit;font-size:16px}
 <p class="mnote" id="mnote">'길찾기'를 누르면 지금 내 위치에서 그곳까지 구글 지도 앱이 열려요. 앱에서 '시작'을 누르면 네비처럼 안내해 줘요. 도착하면 '도착'을 눌러야 다음 곳으로 넘어가요.</p>
 </section>
 <div id="days"></div>
+<details class="tr">
+<summary>🚇 지하철·JR 타는 법 정리</summary>
+<h4>교통카드는 이렇게</h4>
+<ul>
+<li><b>아이폰이면 모바일 스이카(또는 ICOCA)</b>가 가장 편해요. 한국에서 미리 지갑 앱에 추가하고 3,000엔 정도 충전해 두세요. 일부 해외 카드는 충전이 안 될 수 있어서 출발 전에 한 번 충전해 보는 게 안전해요.</li>
+<li>스이카도 오사카 지하철·JR·버스, 편의점에서 그대로 써요. 오사카 카드(ICOCA)를 따로 살 필요는 없어요.</li>
+<li><b>오사카 메트로는 신용카드 터치로도 탈 수 있어요.</b> 개찰구의 카드 단말에 비자·마스터 등 터치 결제 카드를 대면 돼요. 스이카 충전이 안 될 때 예비로 쓰세요.</li>
+<li>JR(유메사키선 등)은 스이카·ICOCA로 타는 게 확실해요.</li>
+<li>요금은 지하철 최저 190엔부터예요. 1일차 자유시간에 3~4번 타는 정도라 1일권(평일 820엔)보다 그냥 찍고 타는 게 싸요.</li>
+</ul>
+<h4>1일차 구간별 타는 법</h4>
+<ol>
+<li><b>신사이바시 → 히고바시 (글리치)</b><br>요츠바시선 <b>파란색</b> · 신사이바시에는 요츠바시선이 안 서요. 지하도로 5분쯤 걸어 <b>요츠바시역(Y14)</b>에서 타세요 · 니시우메다 방면 2정거장</li>
+<li><b>히고바시 → 니시우메다 (몽벨 ALBi)</b><br>같은 요츠바시선 1정거장 · 걸어도 17분 정도라 비가 안 오면 걸어도 돼요</li>
+<li><b>우메다 → 신사이바시 (드럭스토어)</b><br>미도스지선 <b>빨간색</b> · 우메다역(M16)에서 난바·덴노지 방면 · 3정거장 약 8분</li>
+</ol>
+<h4>헷갈리기 쉬운 것</h4>
+<ul>
+<li><b>우메다 = 오사카역 근처</b>예요. JR은 '오사카역', 미도스지선은 '우메다역', 요츠바시선은 '니시우메다역'으로 이름이 달라요.</li>
+<li>역 번호로 찾으면 쉬워요. 미도스지선은 M, 요츠바시선은 Y로 시작해요 (예: 신사이바시 M19, 요츠바시 Y14, 히고바시 Y12, 니시우메다 Y11).</li>
+<li>JR 오사카역 ↔ 유니버설시티역은 유메사키선이에요. 니시쿠조역에서 갈아타야 하는 열차도 있으니 '유니버설시티' 표시를 확인하세요.</li>
+<li>출구는 노란 표지판, 환승은 주황 표지판이에요. 구글 지도 길찾기에 나오는 출구 번호를 따라가면 돼요.</li>
+</ul>
+</details>
 <div class="tip"><b>11월부터 바뀐 면세</b> · 시내 매장은 세금 포함가로 결제하고, 출국 날 공항에서 <b>수하물 맡기기 전에</b> 면세 단말기에 여권을 대야 10%를 돌려받아요. 영수증은 한 봉투에 모아 두세요.</div>
 </main>
 
@@ -151,6 +175,21 @@ button,input,select{font:inherit;font-size:16px}
 .pic img{width:100%;height:100%;object-fit:cover}
 .pic svg{width:46%;height:46%;stroke:var(--red);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .empty{color:var(--mute);padding:24px 0;text-align:center}
+.tr{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.tr summary{font-weight:900;font-size:17px;cursor:pointer;min-height:32px}
+.tr h4{margin:14px 0 6px;font-size:16px}.tr ul,.tr ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}.tr li{margin:4px 0}
+.memo .mh{font-size:13px;color:var(--mute);margin:6px 0 10px}
+#mf{display:flex;flex-direction:column;gap:8px}
+.mph{display:grid;place-items:center;min-height:110px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;font-weight:700;color:var(--mute);overflow:hidden}
+.mph img{width:100%;max-height:240px;object-fit:contain}
+#mtx{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;min-height:44px;background:var(--bg);color:var(--ink);font-family:inherit}
+#mf button{min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:900;font-size:15px;cursor:pointer}
+.mlog{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mlog li{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.mlog img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
+.mlog .t{padding:6px 8px;font-size:13px;flex:1}.mlog small{display:block;color:var(--mute);font-size:11px}
+.mlog button{border:0;border-top:1px solid var(--line);background:none;color:var(--bad);font-size:12px;padding:6px;cursor:pointer}
+.mbig{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:grid;place-items:center;padding:10px}.mbig img{max-width:100%;max-height:100%}
 .add,.hid{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .add summary,.hid summary{font-weight:700;cursor:pointer;min-height:32px}
 .add form{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
@@ -245,6 +284,12 @@ button,input,select{font:inherit;font-size:16px}
 <button>도감에 넣기</button>
 </form></details>
 <details class="hid" id="hid"></details>
+<details class="hid memo" id="memo"><summary>📝 비교 메모 · 사진</summary>
+<p class="mh">가게에서 가격표나 물건을 찍어 두고 비교할 때 쓰세요. 사진은 이 폰에만 저장돼요.</p>
+<form id="mf"><label class="mph"><input type="file" accept="image/*" id="mimg" hidden><span id="mpv">📷 사진 찍기 / 고르기</span></label>
+<input id="mtx" placeholder="어디서 · 얼마 · 메모 (예: 돈키호테 도톤보리 1,280엔)" autocomplete="off">
+<button type="submit">저장</button></form>
+<ul class="mlog" id="mlog"></ul></details>
 </main>
 
 <style>
@@ -363,7 +408,7 @@ const DAYS=[
 const D8={
 a:{name:'신사이바시로 돌아오기',sub:'기본 동선 · 우메다에서 몽벨·저녁 → 신사이바시로 내려와 드럭스토어 · 단체 버스를 신사이바시·난바에서 탈 때',stops:[
 ['16:00','신사이바시·도톤보리 도착','일본문화체험이 끝나는 시간 먼저 확인 · 자유시간이 1시간 반보다 짧으면 우메다는 생략하고 드럭스토어·무인양품만',''],
-['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
+['16:05','요츠바시역 → 히고바시','신사이바시에서 지하도로 요츠바시역까지 걸어서 · 요츠바시선 2정거장','move'],
 ['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
 ['16:55','히고바시 → 니시우메다','1정거장 · ALBi까지 도보 5분','move'],
 ['17:05','몽벨 (ALBi 오사카)','가족 부탁 물건이 많아요 · 물품 탭 몽벨 목록 보면서 · 40분 안에','buy'],
@@ -374,7 +419,7 @@ a:{name:'신사이바시로 돌아오기',sub:'기본 동선 · 우메다에서 
 ['19:30','집합 장소로 · 단체 버스','집합 시간이 정해지면 지도 위에 입력해 두세요 · 영수증 한 봉투에 정리','move']]},
 b:{name:'우메다에서 끝내기',sub:'단체 버스 없이 각자 숙소로 가도 될 때만 · 남쪽에서 북쪽으로 한 방향 · 쇼핑을 전부 우메다에서 끝내요',stops:[
 ['16:00','신사이바시·도톤보리 도착','일본문화체험이 끝나는 시간 먼저 확인 · 자유시간이 1시간 반보다 짧으면 글리치 생략하고 바로 우메다로',''],
-['16:05','요츠바시선 신사이바시 → 히고바시','2정거장 · 약 5분','move'],
+['16:05','요츠바시역 → 히고바시','신사이바시에서 지하도로 요츠바시역까지 걸어서 · 요츠바시선 2정거장','move'],
 ['16:15','글리치 커피 오사카','원두만 빠르게 구입 (줄 길면 음료 생략)','buy'],
 ['16:55','히고바시 → 니시우메다','1정거장 · ALBi까지 도보 5분','move'],
 ['17:05','몽벨 (ALBi 오사카)','가족 부탁 물건이 많아요 · 물품 탭 몽벨 목록 보면서 · 40분 안에','buy'],
@@ -567,6 +612,24 @@ $('#fxb').addEventListener('click',()=>liveFx(true));
 const UCHK=['USJ 공식 앱 설치하고 입장권 등록 (마리오 정리권은 앱에서만)','일회용 우비 · 여분 · 쇼핑백 덮을 비닐','보조배터리 (앱을 하루 종일 써요)','파워 업 밴드 살지 정하기 (4,900엔)','그날 단체 귀가 시간 확인 → 볼 수 있는 쇼 회차 정하기'];
 function renderUsj(){const d=ld('uchk',[]);$('#uchk').innerHTML=UCHK.map((p,i)=>`<li><label><input type="checkbox" data-u="${i}" ${d.includes(i)?'checked':''}><span>${esc(p)}</span></label></li>`).join('')}
 $('#uchk').addEventListener('change',e=>{const i=+e.target.dataset.u;if(isNaN(i))return;let d=ld('uchk',[]);d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);sv('uchk',d)});
+
+// 비교 메모: IndexedDB에 사진 저장 (폰에만)
+const MDB=new Promise((ok,no)=>{try{const r=indexedDB.open('osk_memo',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const mtx=(mode,fn)=>MDB.then(db=>new Promise((ok,no)=>{const t=db.transaction('m',mode),st=t.objectStore('m');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}));
+let MIMG=null;
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.8)};im.onerror=no;im.src=u})}
+async function renderMemo(){let a=[];try{a=await mtx('readonly',st=>st.getAll())}catch(e){$('#mlog').innerHTML='<li><span class="t">이 브라우저에서는 사진 저장이 안 돼요</span></li>';return}
+a.sort((x,y)=>y.id-x.id);document.querySelectorAll('#mlog img').forEach(i=>URL.revokeObjectURL(i.src));
+$('#mlog').innerHTML=a.map(m=>`<li>${m.img?`<img src="${URL.createObjectURL(m.img)}" alt="">`:''}<span class="t">${esc(m.tx||'')}<small>${new Date(m.id).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span><button type="button" data-del="${m.id}">삭제</button></li>`).join('');
+$('#memo summary').textContent='📝 비교 메모 · 사진'+(a.length?` (${a.length})`:'')}
+$('#mimg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{MIMG=await shrink(f)}catch(_){MIMG=f}$('#mpv').innerHTML=`<img src="${URL.createObjectURL(MIMG)}" alt="">`});
+$('#mf').addEventListener('submit',async e=>{e.preventDefault();const tx=$('#mtx').value.trim();if(!MIMG&&!tx)return;
+try{await mtx('readwrite',st=>st.put({id:Date.now(),img:MIMG,tx}))}catch(_){alertBox('저장 공간이 부족해요. 오래된 사진을 지워 주세요.');return}
+MIMG=null;$('#mimg').value='';$('#mtx').value='';$('#mpv').textContent='📷 사진 찍기 / 고르기';renderMemo()});
+$('#mlog').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(d){d.textContent='한 번 더 누르면 삭제';if(d.dataset.ok){await mtx('readwrite',st=>st.delete(+d.dataset.del));renderMemo()}d.dataset.ok=1;return}
+const im=e.target.closest('img');if(im){const o=document.createElement('div');o.className='mbig';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o)}});
+function alertBox(t){$('#mpv').textContent=t}
+$('#memo').addEventListener('toggle',()=>{if($('#memo').open)renderMemo()});
 function route(){const h=location.hash;const v=h.startsWith('#item-')?'dex':h==='#items'?'items':h==='#usj'?'usj':'plan';
 $('#plan').hidden=v!=='plan';$('#usj').hidden=v!=='usj';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';document.body.classList.toggle('dm',v==='dex');
 ['plan','usj','items'].forEach(k=>$('#t-'+k).removeAttribute('aria-current'));$('#t-'+(v==='dex'?'items':v)).setAttribute('aria-current','page');
@@ -577,10 +640,10 @@ addEventListener('hashchange',route);
 // 각 곳: [이름, 위도, 경도, 구글 검색어, 시간, 가는 방법(t 대중교통 / w 도보), 설명]
 const S={
 st:['신사이바시역 (출발)',34.6752,135.5007,'心斎橋駅','16:00','',''],
-gl:['글리치 커피 오사카',34.6925,135.4966,'GLITCH COFFEE OSAKA','16:15','t','요츠바시선 신사이바시 → 히고바시 2정거장 · 약 10분'],
+gl:['글리치 커피 오사카',34.6925,135.4966,'GLITCH COFFEE OSAKA','16:15','t','신사이바시에서 지하도로 요츠바시역(Y14) → 요츠바시선 히고바시 2정거장 · 약 15분'],
 mb:['몽벨 ALBi 오사카',34.7019,135.4953,'モンベル ALBi大阪','17:05','t','요츠바시선 히고바시 → 니시우메다 1정거장 + 도보 5분 (걸어도 17분)'],
 dnA:['우메다에서 저녁',34.7028,135.4962,'大阪駅 レストラン','17:45','w','도보 2분 · ALBi 안이나 오사카역 주변'],
-mkS:['마츠모토키요시 신사이바시',34.6728,135.5013,'マツモトキヨシ 心斎橋','18:20','t','미도스지선 우메다 → 신사이바시 약 8분'],
+mkS:['마츠모토키요시 신사이바시',34.6728,135.5013,'マツモトキヨシ 心斎橋','18:20','t','미도스지선 우메다 → 신사이바시 3정거장 · 약 8분'],
 mjS:['무인양품 (신사이바시)',34.6716,135.5011,'無印良品 心斎橋','19:05','w','도보 3분'],
 bc:['빅카메라 난바 (여유 있으면)',34.6669,135.5025,'ビックカメラ なんば','','w','도보 10분'],
 mkU:['마츠모토키요시 우메다',34.7030,135.4985,'マツモトキヨシ 梅田','17:45','w','도보 5분 · 오사카역·우메다역 주변 매장'],
