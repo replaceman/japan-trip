@@ -188,6 +188,7 @@ button,input,select{font:inherit;font-size:16px}
 .mlog li{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
 .mlog img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
 .mlog .t{padding:6px 8px;font-size:13px;flex:1}.mlog small{display:block;color:var(--mute);font-size:11px}
+.mlog .ml{display:block;margin:4px 0 2px;font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}.mlh{font-size:12px;color:var(--mute);min-height:0}
 .mlog button{border:0;border-top:1px solid var(--line);background:none;color:var(--bad);font-size:12px;padding:6px;cursor:pointer}
 .mbig{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:grid;place-items:center;padding:10px}.mbig img{max-width:100%;max-height:100%}
 .add,.hid{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
@@ -285,8 +286,9 @@ button,input,select{font:inherit;font-size:16px}
 </form></details>
 <details class="hid" id="hid"></details>
 <details class="hid memo" id="memo"><summary>📝 비교 메모 · 사진</summary>
-<p class="mh">가게에서 가격표나 물건을 찍어 두고 비교할 때 쓰세요. 사진은 이 폰에만 저장돼요.</p>
+<p class="mh">가게에서 가격표나 물건을 찍어 두고 비교할 때 쓰세요. 사진 속 위치 정보로 어디서 찍었는지 같이 적어 줘요. 사진과 위치는 이 폰에만 저장돼요.</p>
 <form id="mf"><label class="mph"><input type="file" accept="image/*" id="mimg" hidden><span id="mpv">📷 사진 찍기 / 고르기</span></label>
+<span class="mlh" id="mloc"></span>
 <input id="mtx" placeholder="어디서 · 얼마 · 메모 (예: 돈키호테 도톤보리 1,280엔)" autocomplete="off">
 <button type="submit">저장</button></form>
 <ul class="mlog" id="mlog"></ul></details>
@@ -616,16 +618,37 @@ $('#uchk').addEventListener('change',e=>{const i=+e.target.dataset.u;if(isNaN(i)
 // 비교 메모: IndexedDB에 사진 저장 (폰에만)
 const MDB=new Promise((ok,no)=>{try{const r=indexedDB.open('osk_memo',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
 const mtx=(mode,fn)=>MDB.then(db=>new Promise((ok,no)=>{const t=db.transaction('m',mode),st=t.objectStore('m');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}));
-let MIMG=null;
+let MIMG=null,MLOC=null;
+// 사진 EXIF에서 GPS 읽기 (JPEG)
+async function exifGps(file){try{const b=new DataView(await file.slice(0,262144).arrayBuffer());if(b.getUint16(0)!==0xFFD8)return null;let o=2;
+while(o<b.byteLength-4){const m=b.getUint16(o),len=b.getUint16(o+2);if(m===0xFFE1&&b.getUint32(o+4)===0x45786966){const t=o+10,le=b.getUint16(t)===0x4949;
+const u16=x=>b.getUint16(x,le),u32=x=>b.getUint32(x,le);
+const ifd=(off,tag)=>{const n=u16(t+off);for(let i=0;i<n;i++){const e=t+off+2+i*12;if(u16(e)===tag)return e}return 0};
+const e0=ifd(u32(t+4),0x8825);if(!e0)return null;const g=u32(e0+8);
+const rat=(tag)=>{const e=ifd(g,tag);if(!e)return null;const v=t+u32(e+8),r=k=>u32(v+k*8)/u32(v+k*8+4);return r(0)+r(1)/60+r(2)/3600};
+const ref=(tag)=>{const e=ifd(g,tag);return e?String.fromCharCode(b.getUint8(e+8)):''};
+let la=rat(2),lo=rat(4);if(la==null||lo==null||(!la&&!lo))return null;if(ref(1)==='S')la=-la;if(ref(3)==='W')lo=-lo;return{lat:la,lng:lo,src:'photo'}}
+if((m&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}return null}
+function hereNow(){return new Promise(ok=>{if(!navigator.geolocation)return ok(null);navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude,src:'now'}),()=>ok(null),{enableHighAccuracy:true,timeout:8000,maximumAge:60000})})}
+const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.sqrt(x*x+y*y)*R};
+async function placeName(l){let best=null;for(const k in S){const x=S[k],d=dist([l.lat,l.lng],[x[1],x[2]]);if(d<250&&(!best||d<best.d))best={d,n:x[0].replace(/ \(.*\)$/,'')}}
+if(best)return best.n+' 근처';
+try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=ko,ja&lat=${l.lat}&lon=${l.lng}`);const j=await r.json();const a=j.address||{};
+return j.name||[a.shop,a.amenity,a.road,a.neighbourhood||a.quarter||a.suburb].filter(Boolean).slice(0,2).join(' · ')||(j.display_name||'').split(',').slice(0,2).join(',')}catch(e){return ''}}
+const gmap=l=>`https://www.google.com/maps/search/?api=1&query=${l.lat.toFixed(6)},${l.lng.toFixed(6)}`;
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.8)};im.onerror=no;im.src=u})}
 async function renderMemo(){let a=[];try{a=await mtx('readonly',st=>st.getAll())}catch(e){$('#mlog').innerHTML='<li><span class="t">이 브라우저에서는 사진 저장이 안 돼요</span></li>';return}
 a.sort((x,y)=>y.id-x.id);document.querySelectorAll('#mlog img').forEach(i=>URL.revokeObjectURL(i.src));
-$('#mlog').innerHTML=a.map(m=>`<li>${m.img?`<img src="${URL.createObjectURL(m.img)}" alt="">`:''}<span class="t">${esc(m.tx||'')}<small>${new Date(m.id).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span><button type="button" data-del="${m.id}">삭제</button></li>`).join('');
+$('#mlog').innerHTML=a.map(m=>`<li>${m.img?`<img src="${URL.createObjectURL(m.img)}" alt="">`:''}<span class="t">${esc(m.tx||'')}${m.loc?`<a class="ml" href="${gmap(m.loc)}" target="_blank" rel="noopener">📍 ${esc(m.loc.name||'지도에서 보기')}${m.loc.src==='now'?' (저장한 곳)':''}</a>`:''}<small>${new Date(m.id).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span><button type="button" data-del="${m.id}">삭제</button></li>`).join('');
 $('#memo summary').textContent='📝 비교 메모 · 사진'+(a.length?` (${a.length})`:'')}
-$('#mimg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{MIMG=await shrink(f)}catch(_){MIMG=f}$('#mpv').innerHTML=`<img src="${URL.createObjectURL(MIMG)}" alt="">`});
+$('#mimg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;MLOC=await exifGps(f);try{MIMG=await shrink(f)}catch(_){MIMG=f}
+$('#mpv').innerHTML=`<img src="${URL.createObjectURL(MIMG)}" alt="">`;$('#mloc').textContent=MLOC?'📍 사진에 위치 정보가 있어요':'📍 사진에 위치 정보가 없어서 저장할 때 지금 위치를 넣을게요'});
 $('#mf').addEventListener('submit',async e=>{e.preventDefault();const tx=$('#mtx').value.trim();if(!MIMG&&!tx)return;
-try{await mtx('readwrite',st=>st.put({id:Date.now(),img:MIMG,tx}))}catch(_){alertBox('저장 공간이 부족해요. 오래된 사진을 지워 주세요.');return}
-MIMG=null;$('#mimg').value='';$('#mtx').value='';$('#mpv').textContent='📷 사진 찍기 / 고르기';renderMemo()});
+$('#mf button').textContent='위치 확인 중…';
+let loc=MLOC||(await hereNow());if(loc){loc.name=await placeName(loc)}
+$('#mf button').textContent='저장';
+try{await mtx('readwrite',st=>st.put({id:Date.now(),img:MIMG,tx,loc}))}catch(_){alertBox('저장 공간이 부족해요. 오래된 사진을 지워 주세요.');return}
+MIMG=null;MLOC=null;$('#mloc').textContent='';$('#mimg').value='';$('#mtx').value='';$('#mpv').textContent='📷 사진 찍기 / 고르기';renderMemo()});
 $('#mlog').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(d){d.textContent='한 번 더 누르면 삭제';if(d.dataset.ok){await mtx('readwrite',st=>st.delete(+d.dataset.del));renderMemo()}d.dataset.ok=1;return}
 const im=e.target.closest('img');if(im){const o=document.createElement('div');o.className='mbig';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o)}});
 function alertBox(t){$('#mpv').textContent=t}
