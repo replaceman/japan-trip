@@ -179,15 +179,16 @@ button,input,select{font:inherit;font-size:16px}
 .tr summary{font-weight:900;font-size:17px;cursor:pointer;min-height:32px}
 .tr h4{margin:14px 0 6px;font-size:16px}.tr ul,.tr ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}.tr li{margin:4px 0}
 .memo .mh{font-size:13px;color:var(--mute);margin:6px 0 10px}
-#mf{display:flex;flex-direction:column;gap:8px}
+.mf{display:flex;flex-direction:column;gap:8px}
 .mph{display:grid;place-items:center;min-height:110px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;font-weight:700;color:var(--mute);overflow:hidden}
 .mph img{width:100%;max-height:240px;object-fit:contain}
-#mtx{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;min-height:44px;background:var(--bg);color:var(--ink);font-family:inherit}
-#mf button{min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:900;font-size:15px;cursor:pointer}
+.mf input[name=tx]{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;min-height:44px;background:var(--bg);color:var(--ink);font-family:inherit}
+.mf button{min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:900;font-size:15px;cursor:pointer}
 .mlog{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .mlog li{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
 .mlog img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
 .mlog .t{padding:6px 8px;font-size:13px;flex:1}.mlog small{display:block;color:var(--mute);font-size:11px}
+.cmp{margin-top:-28px}.mbest{font-size:13px;color:var(--mute);margin:6px 0 10px}.mbest b{color:var(--ok)}.mlog .mi{display:block;font-size:12px;color:var(--mute)}.mlog .lo{font-size:11px;color:#fff;background:var(--ok);border-radius:99px;padding:1px 6px}
 .mlog .ml{display:block;margin:4px 0 2px;font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}.mlh{font-size:12px;color:var(--mute);min-height:0}
 .mlog button{border:0;border-top:1px solid var(--line);background:none;color:var(--bad);font-size:12px;padding:6px;cursor:pointer}
 .mbig{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:grid;place-items:center;padding:10px}.mbig img{max-width:100%;max-height:100%}
@@ -285,13 +286,9 @@ button,input,select{font:inherit;font-size:16px}
 <button>도감에 넣기</button>
 </form></details>
 <details class="hid" id="hid"></details>
-<details class="hid memo" id="memo"><summary>📝 비교 메모 · 사진</summary>
-<p class="mh">가게에서 가격표나 물건을 찍어 두고 비교할 때 쓰세요. 사진 속 위치 정보로 어디서 찍었는지 같이 적어 줘요. 사진과 위치는 이 폰에만 저장돼요.</p>
-<form id="mf"><label class="mph"><input type="file" accept="image/*" id="mimg" hidden><span id="mpv">📷 사진 찍기 / 고르기</span></label>
-<span class="mlh" id="mloc"></span>
-<input id="mtx" placeholder="어디서 · 얼마 · 메모 (예: 돈키호테 도톤보리 1,280엔)" autocomplete="off">
-<button type="submit">저장</button></form>
-<ul class="mlog" id="mlog"></ul></details>
+<details class="hid memo" id="memo" data-item=""><summary>📷 비교 사진 전체 보기</summary>
+<p class="mh">물품마다 도감 화면 위쪽 <b>📷 비교</b>에서 사진을 넣을 수 있어요. 여기선 모든 물품의 비교 사진을 한 번에 보고, 목록에 없는 물건도 넣을 수 있어요. 사진과 위치는 이 폰에만 저장돼요.</p>
+<div class="mform"></div><ul class="mlog"></ul></details>
 </main>
 
 <style>
@@ -554,7 +551,7 @@ function renderDex(id){
 const O=order(),i=O.findIndex(x=>x.id===id);if(i<0){location.hash='#items';return}
 const it=O[i],c=calc(it),[cls,h,sub]=saving(it,c),pv=O[(i-1+O.length)%O.length],nx=O[(i+1)%O.length];
 $('#dex').innerHTML=`<article class="dex">
-<div class="dtop"><a href="#edit" class="ea" id="ea">고치기</a><a href="#items">← 목록</a></div>
+<div class="dtop"><a href="#edit" class="ea" id="ea">고치기</a><a href="#cmp" class="ea" id="ca">📷 비교</a><a href="#items">← 목록</a></div>
 <h2 class="dname">${esc(it.name)}</h2><p class="dwhere">${esc(G[it.g]||'')}${it.where?' · '+esc(it.where):''}</p>
 <div class="dmain"><div class="screen">${pic(it)}<a class="nav p" href="#item-${esc(pv.id)}" aria-label="이전 물품">‹</a><a class="nav n" href="#item-${esc(nx.id)}" aria-label="다음 물품">›</a><span class="no2">No.${String(i+1).padStart(3,'0')} / ${O.length}</span></div>
 <nav class="rail">${Object.keys(G).filter(g=>O.some(x=>x.g===g)).map(g=>`<button type="button" data-go="${g}" aria-current="${g===it.g}">${esc(SG[g])}</button>`).join('')}</nav></div>
@@ -573,10 +570,13 @@ ${sug(it)?`<div class="qbox"><b>추천 ${sug(it)}개</b> · 1개로 약 ${it.use
 ${it.per?`<p class="w">${esc(it.per)} · 사용기한은 상자의 使用期限를 보고 고치세요</p>`:''}<div class="w"><label>사진 주소 (https://…)</label><input data-f="img" value="${esc(it.img||'')}" placeholder="상품 페이지 사진을 길게 눌러 '이미지 주소 복사'"></div>
 <label class="up w">휴대폰 사진으로 바꾸기<input type="file" accept="image/*" id="phf"></label></div>
 ${it.src?`<p>출처 · ${esc(it.src)}</p>`:''}
-<button type="button" class="rm" id="rmb">도감에서 빼기</button></details>`;
+<button type="button" class="rm" id="rmb">도감에서 빼기</button></details>
+<details class="edit cmp" id="cmpbox" data-item="${esc(it.id)}"><summary>📷 가게별 비교 사진</summary><p class="mbest"></p><div class="mform"></div><ul class="mlog"></ul></details>`;
 const dex=$('#dex');
 dex.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const f=O.find(x=>x.g===b.dataset.go);if(f)location.hash='#item-'+f.id});
 $('#ea').onclick=e=>{e.preventDefault();$('#edbox').open=true;$('#edbox').scrollIntoView({behavior:'smooth'})};
+initMemo($('#cmpbox'),'어디서 · 얼마 (예: 마츠키요 신사이바시 1,280엔)');renderMemo($('#cmpbox'));
+$('#ca').onclick=e=>{e.preventDefault();$('#cmpbox').open=true;$('#cmpbox').scrollIntoView({behavior:'smooth'})};
 const qs=$('#qset');if(qs)qs.onclick=()=>{const a=st.added.find(x=>x.id===id),v=sug(it);if(a){a.qty=v;sv('added',st.added)}else{st.ovr[id]={...(st.ovr[id]||{}),qty:v};sv('ovr',st.ovr)}renderDex(id)};
 const g=$('#gotc');if(g)g.onchange=()=>{st.got[id]=g.checked;sv('got',st.got)};
 dex.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{const f=inp.dataset.f,v=f==='img'?inp.value.trim():num(inp.value);
@@ -637,22 +637,32 @@ try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json
 return j.name||[a.shop,a.amenity,a.road,a.neighbourhood||a.quarter||a.suburb].filter(Boolean).slice(0,2).join(' · ')||(j.display_name||'').split(',').slice(0,2).join(',')}catch(e){return ''}}
 const gmap=l=>`https://www.google.com/maps/search/?api=1&query=${l.lat.toFixed(6)},${l.lng.toFixed(6)}`;
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.8)};im.onerror=no;im.src=u})}
-async function renderMemo(){let a=[];try{a=await mtx('readonly',st=>st.getAll())}catch(e){$('#mlog').innerHTML='<li><span class="t">이 브라우저에서는 사진 저장이 안 돼요</span></li>';return}
-a.sort((x,y)=>y.id-x.id);document.querySelectorAll('#mlog img').forEach(i=>URL.revokeObjectURL(i.src));
-$('#mlog').innerHTML=a.map(m=>`<li>${m.img?`<img src="${URL.createObjectURL(m.img)}" alt="">`:''}<span class="t">${esc(m.tx||'')}${m.loc?`<a class="ml" href="${gmap(m.loc)}" target="_blank" rel="noopener">📍 ${esc(m.loc.name||'지도에서 보기')}${m.loc.src==='now'?' (저장한 곳)':''}</a>`:''}<small>${new Date(m.id).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span><button type="button" data-del="${m.id}">삭제</button></li>`).join('');
-$('#memo summary').textContent='📝 비교 메모 · 사진'+(a.length?` (${a.length})`:'')}
-$('#mimg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;MLOC=await exifGps(f);try{MIMG=await shrink(f)}catch(_){MIMG=f}
-$('#mpv').innerHTML=`<img src="${URL.createObjectURL(MIMG)}" alt="">`;$('#mloc').textContent=MLOC?'📍 사진에 위치 정보가 있어요':'📍 사진에 위치 정보가 없어서 저장할 때 지금 위치를 넣을게요'});
-$('#mf').addEventListener('submit',async e=>{e.preventDefault();const tx=$('#mtx').value.trim();if(!MIMG&&!tx)return;
-$('#mf button').textContent='위치 확인 중…';
-let loc=MLOC||(await hereNow());if(loc){loc.name=await placeName(loc)}
-$('#mf button').textContent='저장';
-try{await mtx('readwrite',st=>st.put({id:Date.now(),img:MIMG,tx,loc}))}catch(_){alertBox('저장 공간이 부족해요. 오래된 사진을 지워 주세요.');return}
-MIMG=null;MLOC=null;$('#mloc').textContent='';$('#mimg').value='';$('#mtx').value='';$('#mpv').textContent='📷 사진 찍기 / 고르기';renderMemo()});
-$('#mlog').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(d){d.textContent='한 번 더 누르면 삭제';if(d.dataset.ok){await mtx('readwrite',st=>st.delete(+d.dataset.del));renderMemo()}d.dataset.ok=1;return}
+const MFORM=ph=>`<form class="mf"><label class="mph"><input type="file" accept="image/*" name="img" hidden><span class="mpv">📷 사진 찍기 / 고르기</span></label>
+<span class="mlh"></span><input name="tx" placeholder="${ph}" autocomplete="off"><button type="submit">저장</button></form>`;
+const yenOf=t=>{const m=(t||'').match(/(?:¥|￥)\s*([\d,]+)|([\d,]{2,})\s*(?:엔|円|yen)/i);return m?+(m[1]||m[2]).replace(/,/g,''):0};
+const nameOf=id=>{const x=all().find(i=>i.id===id);return x?x.name:''};
+async function renderMemo(box){const item=box.dataset.item,ul=box.querySelector('.mlog');let a=[];
+try{a=await mtx('readonly',st=>st.getAll())}catch(e){ul.innerHTML='<li><span class="t">이 브라우저에서는 사진 저장이 안 돼요</span></li>';return}
+if(item)a=a.filter(m=>m.item===item);a.sort((x,y)=>y.id-x.id);
+ul.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));
+const pr=item?a.map(m=>yenOf(m.tx)).filter(Boolean):[],lo=pr.length>1?Math.min(...pr):0;
+ul.innerHTML=a.map(m=>{const y=yenOf(m.tx);return `<li>${m.img?`<img src="${URL.createObjectURL(m.img)}" alt="">`:''}<span class="t">${!item&&m.item?`<b class="mi">${esc(nameOf(m.item)||'(지운 물품)')}</b>`:''}${lo&&y===lo?'<b class="lo">가장 쌈</b> ':''}${esc(m.tx||'')}${m.loc?`<a class="ml" href="${gmap(m.loc)}" target="_blank" rel="noopener">📍 ${esc(m.loc.name||'지도에서 보기')}${m.loc.src==='now'?' (저장한 곳)':''}</a>`:''}<small>${new Date(m.id).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span><button type="button" data-del="${m.id}">삭제</button></li>`}).join('');
+const sm=box.querySelector('summary');if(item){sm.textContent='📷 가게별 비교 사진'+(a.length?` (${a.length})`:'');const ca=$('#ca');if(ca)ca.textContent='📷 비교'+(a.length?' '+a.length:'')}
+else sm.textContent='📷 비교 사진 전체 보기'+(a.length?` (${a.length})`:'');
+const bs=box.querySelector('.mbest');if(bs)bs.innerHTML=lo?`지금까지 본 가장 싼 값 <b>${yen(lo)}</b> · 메모에 '1,280엔'처럼 가격을 쓰면 비교해 줘요`:'메모에 \'1,280엔\'처럼 가격을 쓰면 가장 싼 곳을 표시해 줘요'}
+function initMemo(box,ph){box.querySelector('.mform').innerHTML=MFORM(ph);box._img=null;box._loc=null}
+document.addEventListener('change',async e=>{const inp=e.target;if(inp.name!=='img'||!inp.closest('.mf'))return;const box=inp.closest('[data-item]'),f=inp.files[0];if(!f)return;
+box._loc=await exifGps(f);try{box._img=await shrink(f)}catch(_){box._img=f}
+box.querySelector('.mpv').innerHTML=`<img src="${URL.createObjectURL(box._img)}" alt="">`;box.querySelector('.mlh').textContent=box._loc?'📍 사진에 위치 정보가 있어요':'📍 사진에 위치 정보가 없어서 저장할 때 지금 위치를 넣을게요'});
+document.addEventListener('submit',async e=>{const fm=e.target.closest('.mf');if(!fm)return;e.preventDefault();const box=fm.closest('[data-item]'),tx=fm.tx.value.trim(),bt=fm.querySelector('button');if(!box._img&&!tx)return;
+bt.textContent='위치 확인 중…';bt.disabled=true;let loc=box._loc||(await hereNow());if(loc)loc.name=await placeName(loc);bt.textContent='저장';bt.disabled=false;
+try{await mtx('readwrite',st=>st.put({id:Date.now(),item:box.dataset.item||'',img:box._img,tx,loc}))}catch(_){box.querySelector('.mlh').textContent='저장 공간이 부족해요. 오래된 사진을 지워 주세요.';return}
+initMemo(box,fm.tx.placeholder);renderMemo(box)});
+document.addEventListener('click',async e=>{const ul=e.target.closest('.mlog');if(!ul)return;const box=ul.closest('[data-item]');const d=e.target.closest('[data-del]');
+if(d){if(d.dataset.ok){await mtx('readwrite',st=>st.delete(+d.dataset.del));renderMemo(box)}else{d.textContent='한 번 더 누르면 삭제';d.dataset.ok=1}return}
 const im=e.target.closest('img');if(im){const o=document.createElement('div');o.className='mbig';o.innerHTML=`<img src="${im.src}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o)}});
-function alertBox(t){$('#mpv').textContent=t}
-$('#memo').addEventListener('toggle',()=>{if($('#memo').open)renderMemo()});
+initMemo($('#memo'),'물건 · 어디서 · 얼마 (예: 돈키호테 도톤보리 1,280엔)');
+$('#memo').addEventListener('toggle',()=>{if($('#memo').open)renderMemo($('#memo'))});
 function route(){const h=location.hash;const v=h.startsWith('#item-')?'dex':h==='#items'?'items':h==='#usj'?'usj':'plan';
 $('#plan').hidden=v!=='plan';$('#usj').hidden=v!=='usj';$('#items').hidden=v!=='items';$('#dex').hidden=v!=='dex';document.body.classList.toggle('dm',v==='dex');
 ['plan','usj','items'].forEach(k=>$('#t-'+k).removeAttribute('aria-current'));$('#t-'+(v==='dex'?'items':v)).setAttribute('aria-current','page');
