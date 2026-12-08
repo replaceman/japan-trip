@@ -480,6 +480,7 @@ const BASE=[
 {id:'senka',img:'https://tshop.r10s.jp/matsukiyo/cabinet/d0086/4550516474568_1.jpg?fitin=275:275',g:'d1d',cat:'cup',name:'센카 퍼펙트휩 120g',where:'거품 세안폼 · 하얀 튜브 (콜라겐·클리어 등 다른 버전도 같은 줄)',refund:1,yen:660,krw:7650,low:548,kq:'센카 퍼펙트 휩 120g',src:'일본 드럭스토어 548~770엔 · 국내 3개 묶음 22,950원(개당 7,650원)',use:2,shelf:36,cap:6,per:'120g · 매일 세안하면 2달에 1개 · 사용기한 3년이라 많이 사도 되지만 짐 생각해 최대 6개'},
 {id:'biore',img:'https://tshop.r10s.jp/drugkirin/cabinet/imgdir89/4901301452801_1.jpg?fitin=275:275',g:'d1d',cat:'cup',name:'비오레 더 바디 금목서 바디로션 (젖은 피부용)',where:'샤워 후 물기 있을 때 바르는 바디 유액 · 노란 금목서(金木犀の香り) 포장 · 본품 펌프 약 1,200엔 / 리필 약 700엔',yen:1200,low:732,refund:1,kq:'비오레 더바디 금목서',src:'블로그 본품 약 1,200엔 · 리필 285mL 라쿠텐 732엔~ · 리필이 가볍고 싸요'},
 {id:'coen',img:'https://tshop.r10s.jp/rakuten24/cabinet/754/4971710564754.jpg?fitin=275:275',g:'d1d',cat:'cup',name:'코세 코엔리치 더 프리미엄 링클 화이트 핸드크림 금목서 60g',where:'금색 튜브 · 金木犀の香り · 약용 핸드크림(의약부외품)',yen:970,low:760,refund:1,kq:'코엔리치 핸드크림',src:'라쿠텐 60g 760~997엔 · 매장 약 970엔 · 의약부외품이라 한국 의약품 6병 계산에는 안 들어가요'},
+{id:'daihap',img:'img/daihap.jpg',g:'d1d',cat:'pill',name:'다이하프 ID 1.0% 파스 10매 (다이코쿠)',where:'다이코쿠 드럭 자체 브랜드 · 도톤보리·신사이바시에 매장 많음 · 인도메타신 1.0% 소염진통 파스 · 10×14cm',refund:1,med:1,q3:1,q3t:'붙이는 약 → 쓰는 속도로 3개월분 (1봉 10매)',use:6,shelf:24,kq:'인도메타신 파스',src:'다이코쿠 드럭 전용 상품이라 온라인 가격 없음 · 매장 가격 보면 고치기에서 입력'},
 {id:'anes',g:'d1d',cat:'cup',name:'아네사 퍼펙트 UV 브러시온 파우더',where:'붓으로 바르는 선크림 파우더 · 마츠모토키요시·코코카라파인에서만 판매',yen:3498,refund:1,src:'출시 기사 기준 3,498엔 · 리필 2,442엔',use:3,shelf:30,per:'본체 1개 3개월 · 다 쓰면 리필(2,442엔)로 갈아 끼우기'},
 {id:'cab',img:'https://tshop.r10s.jp/rakuten24/cabinet/226/4987973126226.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'카베진 코와 α 플러스 300정 (최대 용량)',where:'위장약 · 속쓰림·더부룩함 · 제2류 의약품',yen:2700,low:2230,refund:1,kq:'카베진 알파 300정',src:'라쿠텐 300정 2,230~3,308엔 · 매장가는 대략 2,500~3,000엔 · 한국 약국에서도 팔아요',med:1,q3:2,q3t:'용법 하루 9정 → 3개월 810정 = 300정 2통 (3통은 99일분이라 넘어요)',use:6,shelf:24,per:'300정 = 하루 9정씩 약 33일분 · 속 안 좋을 때만 먹으면 반년에 1통'},
 {id:'ota',img:'https://tshop.r10s.jp/energy/cabinet/00516756/ootaisan1.jpg?fitin=275:275',g:'d1d',cat:'pill',name:'오타이산 가루 210g (최대 용량)',where:'위장약 · 과식·속쓰림 · 깡통 가루약 · 제2류 의약품',yen:1980,low:1790,refund:1,kq:'오타이산',src:'라쿠텐 210g 1,790엔~ · 75g·140g·210g 중 가장 큰 것 · 알약은 太田胃散〈分包〉·錠剤 따로 있음',med:1,q3:1,q3t:'용법 하루 3번 1.3g → 3개월 약 350g = 210g 1통 (2통은 넘어요)',use:6,shelf:24,per:'210g = 약 53일분 · 가끔 먹으면 반년에 1통'},
@@ -533,7 +534,7 @@ const o={net,jp};
 if(it.krw>0&&it.yen>0){o.save=it.krw-jp;o.pct=o.save/it.krw;o.be=(it.krw-(+it.extra||0))/net*100}
 if(it.low>0)o.lowW=(it.refund?it.low/1.1:it.low)*r+(+it.extra||0);
 return o}
-function pic(it){const ph=ld('ph_'+it.id,null),u=ph||(/^https:\/\//.test(it.img||'')?it.img:'');
+function pic(it){const ph=ld('ph_'+it.id,null),u=ph||(/^(https:\/\/|img\/)/.test(it.img||'')?it.img:'');
 return`<div class="pic"><svg><use href="#i-${esc(it.cat||'cup')}"/></svg>${u?`<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" onerror="this.remove()">`:''}</div>`}
 const kq=it=>it.kq||it.name.replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
 const sug=it=>{if(!(it.use>0&&it.shelf>0))return 0;let n=Math.max(1,Math.floor(it.shelf/it.use));if(it.med&&it.q3>0)n=Math.min(n,it.q3);if(it.cap)n=Math.min(n,it.cap);return n};
