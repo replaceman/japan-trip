@@ -302,6 +302,7 @@ body.dm .top{display:none}#dex.wrap{padding:0;max-width:560px}
 .dname{font-size:clamp(19px,5.4vw,26px);font-weight:900;margin:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dwhere{margin:0 2px 8px;font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dmain{flex:1;min-height:150px;display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px}#lb[hidden]{display:none}#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#fff}#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:20px}
 .screen{background:#e9e4df;border-radius:14px 14px 14px 32px;padding:10px;position:relative;display:flex;min-height:0}
 .screen .pic{flex:1;width:100%;border-radius:10px;background:#fff}
 .screen .pic img{object-fit:contain}
@@ -460,8 +461,8 @@ $('#now').innerHTML=h;
 }
 $('#now').addEventListener('change',e=>{const i=+e.target.dataset.p;if(isNaN(i))return;let d=ld('prep',[]);d=e.target.checked?[...new Set([...d,i])]:d.filter(x=>x!==i);sv('prep',d)});
 
-const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 드럭스토어 (마츠모토키요시)',d1x:'1일차 · 무인양품',d3k:'3일차 · 교토 니넨자카',d3a:'3일차 · 간사이공항',snack:'간식',wish:'명품 위시리스트 (공항 매장 확인)',add:'직접 추가'};
-const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',d3k:'교토',d3a:'공항',snack:'간식',wish:'위시',add:'추가'};
+const G={d1g:'1일차 · 글리치 (히고바시)',d1m:'1일차 · 몽벨 ALBi (우메다)',d1d:'1일차 · 드럭스토어 (마츠모토키요시)',d1x:'1일차 · 무인양품',akh:'2일차 · 아카짱혼포 (혼마치)',d3k:'3일차 · 교토 니넨자카',d3a:'3일차 · 간사이공항',snack:'간식',wish:'명품 위시리스트 (공항 매장 확인)',add:'직접 추가'};
+const SG={d1g:'글리치',d1m:'몽벨',d1d:'드럭',d1x:'무인양품',akh:'아카짱',d3k:'교토',d3a:'공항',snack:'간식',wish:'위시',add:'추가'};
 const BASE=[
 {id:'glitch',g:'d1g',cat:'cup',name:'글리치 커피 원두',where:'히고바시 · 17:15',yen:1800,jpOnly:1,src:'2022년 기사 기준 100g 1,800엔부터'},
 {id:'kihara',g:'d1g',cat:'cup',name:'글리치 × 키하라(KIHARA) 잔',where:'히고바시 · 아리타 도자기 브랜드 · 새로 들어온 잔 · 깨지기 쉬우니 뽁뽁이 포장 부탁하고 기내 가방에',yen:3800,jpOnly:1,src:'매장 안내 3,800엔'},
@@ -492,6 +493,9 @@ const BASE=[
 {id:'muji',g:'d1x',cat:'bag',name:'무인양품 소형 수납 캐리박스',where:'약통 용도',yen:1690,src:'직접 확인한 가격 1,690엔'},
 {id:'sbx',img:'https://tshop.r10s.jp/w-import/cabinet/starbucks-01/starbucks-482.jpg?fitin=275:275',g:'d3k',cat:'cup',name:'스타벅스 2WAY 스테인리스 컵 355ml',where:'니넨자카 야사카차야점 · 12:00 전',yen:3000,src:'2026 봄 시즌 2WAY 355ml 3,000엔 기준 · 디자인마다 달라요'},
 {id:'s10',img:'https://tshop.r10s.jp/alicestore1/cabinet/10552204/11828351/11838574/imgrc0126202966.jpg?fitin=275:275',g:'snack',cat:'pack',name:'마늘깨 (ごまにんにく) · 산코산업',where:'돈키호테 · 슈퍼 · 주황 뚜껑 병 · 밥·고기·라멘에 뿌려 먹는 볶은 깨+마늘',yen:800,src:'라쿠텐 110g 2병 1,998엔(배송비 포함) · 매장가는 대략값 · 돈키호테 리필 봉지(90g)도 있음',kq:'고마닌니쿠'},
+{id:'skb',img:'img/skinababe.jpg',g:'akh',cat:'pack',name:'스키나베브 (スキナベーブ) 아기 입욕제 500ml',where:'모치다 헬스케어 · 비누 없이 목욕물에 넣어 쓰는 아기 입욕제 · 액체라 꼭 부치는 짐에',src:'보내 준 블로그 사진 · 가격은 매장에서 확인해 고치기에 입력'},
+{id:'mclip',img:'img/mclip.jpg',g:'akh',cat:'bag',name:'마스코트 멀티클립 (マスコット付き マルチクリップ)',where:'담요·가제수건을 유모차나 아기띠에 고정하는 집게 2개 세트 · 미피/곰, 스누피/우드스톡 등 캐릭터별',src:'보내 준 블로그 사진 · 가격은 매장에서 확인'},
+{id:'bspn',img:'img/bspoon.jpg',g:'akh',cat:'cup',name:'릿첼 아치치 이유식 스푼 (あちちが分かる 離乳食スプーン)',where:'뜨거우면 노란색으로 색이 바뀌는 이유식 숟가락 · 페이스트용·수프용 2개 · 아카짱혼포 한정',src:'보내 준 블로그 사진 · 리셀 시장에서 아카짱혼포 한정 상품으로 거래됨 · 가격은 매장에서 확인'},
 {id:'s11',img:'https://tshop.r10s.jp/rakuten24/cabinet/454/525454.jpg?fitin=275:275',g:'snack',cat:'pack',name:'자가리코 (じゃがりこ) 샐러드맛',where:'편의점 · 슈퍼 · 돈키호테 · 컵이라 부피 큼 · 간사이 한정 맛(다코야키 등)은 공항·기념품점',yen:200,src:'라쿠텐 57g 12개 2,503엔(개당 약 210엔) · 매장가 대략값 · 돈키호테가 보통 쌈',kq:'자가리코'},
 {id:'snk',g:'snack',cat:'pack',name:'선생님 두 분 간식',where:'교토 과자 · 못 사면 공항 KIX DUTY FREE',src:'2인분'},
 {id:'s1',img:'https://tshop.r10s.jp/hokkaido-okada/cabinet/08608703/ishiya12-1.jpg?fitin=275:275',g:'snack',cat:'pack',name:'시로이 코이비토 (화이트 초콜릿)',where:'상온 · 선물용 · 홋카이도 과자 · 간사이공항 제1터미널 「관서여일기」에 이시야 매장 있음',yen:1100,src:'가격은 상자 크기마다 달라요 · 매장에서 고치기'},
@@ -570,6 +574,8 @@ const H=all().filter(i=>!shown(i));
 $('#hid').innerHTML=`<summary>뺀 물품 ${H.length}개</summary><ul style="list-style:none;padding:0;margin:8px 0 0">${H.map(it=>`<li><span>${esc(it.name)}<small>${esc(it.where||'')}</small></span><button class="ghost" data-show="${esc(it.id)}">다시 넣기</button></li>`).join('')||'<li>없어요</li>'}</ul>`;
 $('#addg').innerHTML=Object.keys(G).map(g=>`<option value="${g}">${esc(G[g])}</option>`).join('')}
 
+function openLB(u){u=u.replace(/fitin=\d+:\d+/,'fitin=900:900');let lb=$('#lb');if(!lb){lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt=""><button type="button" aria-label="닫기">✕</button>';document.body.appendChild(lb);lb.onclick=()=>lb.hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true})}
+lb.querySelector('img').src=u;lb.hidden=false}
 function renderDex(id){
 const O=order(),i=O.findIndex(x=>x.id===id);if(i<0){location.hash='#items';return}
 const it=O[i],c=calc(it),[cls,h,sub]=saving(it,c),pv=O[(i-1+O.length)%O.length],nx=O[(i+1)%O.length];
@@ -597,6 +603,7 @@ ${it.src?`<p>출처 · ${esc(it.src)}</p>`:''}
 <details class="edit cmp" id="cmpbox" data-item="${esc(it.id)}"><summary>📷 가게별 비교 사진</summary><p class="mbest"></p><div class="mform"></div><ul class="mlog"></ul></details>`;
 const dex=$('#dex');
 dex.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const f=O.find(x=>x.g===b.dataset.go);if(f)location.hash='#item-'+f.id});
+const sc=dex.querySelector('.screen .pic img');if(sc){sc.style.cursor='zoom-in';sc.onclick=()=>openLB(sc.src)}
 $('#ea').onclick=e=>{e.preventDefault();$('#edbox').open=true;$('#edbox').scrollIntoView({behavior:'smooth'})};
 initMemo($('#cmpbox'),'어디서 · 얼마 (예: 마츠키요 신사이바시 1,280엔)');renderMemo($('#cmpbox'));
 $('#ca').onclick=e=>{e.preventDefault();$('#cmpbox').open=true;$('#cmpbox').scrollIntoView({behavior:'smooth'})};
@@ -607,8 +614,6 @@ const a=st.added.find(x=>x.id===id);if(a){a[f]=v;sv('added',st.added)}else{st.ov
 $('#phf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas'),s=320,k=Math.max(s/img.width,s/img.height);cv.width=cv.height=s;cv.getContext('2d').drawImage(img,(s-img.width*k)/2,(s-img.height*k)/2,img.width*k,img.height*k);sv('ph_'+id,cv.toDataURL('image/jpeg',.8));URL.revokeObjectURL(img.src);renderDex(id)};img.src=URL.createObjectURL(fl)};
 $('#rmb').onclick=()=>{st.vis[id]=false;sv('vis',st.vis);location.hash='#items'};
 }
-let sx=null,sy=0;$('#dex').addEventListener('touchstart',e=>{sx=e.target.closest('.screen')&&!e.target.closest('.nav')?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
-$('#dex').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const a=$('#dex .nav.'+(dx<0?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
 addEventListener('keydown',e=>{if($('#dex').hidden||e.target.closest('input'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('#dex .nav.'+(e.key==='ArrowRight'?'n':'p'));if(a)location.hash=a.getAttribute('href')}});
 
 $('#q').addEventListener('input',e=>{st.q=e.target.value;renderList()});
